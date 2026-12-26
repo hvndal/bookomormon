@@ -65,3 +65,14 @@ To fix before building:
 
 - Launch languages: the 3 core ones, or all 14 locales as the doc says?
 - Which 1920 (or earlier) text file will be used?
+
+## Name check (2026-12-26, screening only, not legal clearance)
+
+- "BOOK OF MORMON" is a registered US word mark of Intellectual Reserve (reg. 8018073,
+  class 9, includes downloadable religious and educational books; reg. 2883572, classes 9
+  and 16). Avoid it in the app name without permission.
+- No match found in the WIPO Global Brand Database: ChronoPlates, PlatesAtlas,
+  ScriptureAtlas, CronoAtlas. No same-named app in the US App Store search for
+  ChronoPlates, PlatesAtlas, CronoAtlas.
+- "Scripture Atlas" is already an app (Oneekz Productions). Do not use it.
+- Not checked: other countries' App Stores, similar-sounding marks, domains.
