@@ -1,0 +1,5 @@
+*.xcodeproj
+.build/
+DerivedData/
+# Preview text is generated; do not commit it until a checked public-domain edition is chosen.
+Resources/scripture.tsv

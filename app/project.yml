@@ -1,0 +1,73 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen
+name: Atlas
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    # Placeholder name. Change this one line once the name is settled.
+    APP_DISPLAY_NAME: Nephite Atlas
+    # Change before the first upload: a bundle id cannot be changed after release.
+    APP_BUNDLE_ID: com.example.scriptureatlas
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+packages:
+  AtlasCore:
+    path: AtlasCore
+targets:
+  Atlas:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Shared
+    resources:
+      - Resources/Assets.xcassets
+    preBuildScripts:
+      - name: Copy text
+        basedOnDependencyAnalysis: false
+        script: |
+          test -f "$SRCROOT/Resources/scripture.tsv" || { echo "error: run Scripts/import_text.py first"; exit 1; }
+          cp "$SRCROOT/Resources/scripture.tsv" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/scripture.tsv"
+    dependencies:
+      - package: AtlasCore
+      - target: AtlasWidget
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: Saves the painting or verse card you choose to your photos.
+        # Fill these in before release; the matching buttons stay hidden while empty.
+        SupportEmail: ""
+        AppStoreID: ""
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  AtlasWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+    dependencies:
+      - package: AtlasCore
+    info:
+      path: Generated/WidgetInfo.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).widget

@@ -1,0 +1,24 @@
+name: iOS build
+on:
+  push:
+    paths: ["app/**", ".github/workflows/ios.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests
+        run: swift test --package-path app/AtlasCore
+      - name: Generate preview text and project
+        run: |
+          python3 app/Scripts/import_text.py
+          brew install xcodegen
+          cd app && xcodegen
+      - name: Build for simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project app/Atlas.xcodeproj -scheme Atlas -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tee build.log | tail -40
+          grep -E "error:|warning: .*Sources" build.log | head -40 || true

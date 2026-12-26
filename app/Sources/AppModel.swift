@@ -1,0 +1,63 @@
+import AtlasCore
+import Observation
+import SwiftUI
+
+enum AppTab: Hashable { case journey, atlas, read, gallery }
+
+struct ChapterRef: Hashable {
+    let book: String
+    let chapter: Int
+}
+
+/// App name and release settings, all read from Info.plist so nothing is hard coded.
+enum AppConfig {
+    private static func value(_ key: String) -> String {
+        Bundle.main.object(forInfoDictionaryKey: key) as? String ?? ""
+    }
+    static var name: String { value("CFBundleDisplayName") }
+    static var supportEmail: String { value("SupportEmail") }
+    static var appStoreID: String { value("AppStoreID") }
+    /// Set to true once a checked 1920-or-earlier edition is bundled.
+    static let textEditionVerified = false
+
+    static var writeReviewURL: URL? {
+        appStoreID.isEmpty ? nil : URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")
+    }
+}
+
+@Observable
+final class AppModel {
+    var tab: AppTab = .journey
+    var readPath: [ChapterRef] = []
+    var focusedPlaceID: String?
+    private(set) var reminder: ReviewReminder
+
+    let scripture: Scripture
+
+    init() {
+        let url = Bundle.main.url(forResource: "scripture", withExtension: "tsv")
+        let tsv = url.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+        scripture = Scripture(tsv: tsv)
+        let data = UserDefaults.standard.data(forKey: "reviewReminder")
+        reminder = data.flatMap { try? JSONDecoder().decode(ReviewReminder.self, from: $0) } ?? ReviewReminder()
+    }
+
+    func open(_ ref: ChapterRef) {
+        readPath = [ref]
+        tab = .read
+    }
+
+    func showPlace(_ id: String) {
+        focusedPlaceID = id
+        tab = .atlas
+    }
+
+    func recordOpen() { updateReminder { $0.recordOpen(at: .now) } }
+    func dismissReviewCard() { updateReminder { $0.dismiss(at: .now) } }
+    func markReviewPageOpened() { updateReminder { $0.openedReviewPage = true } }
+
+    private func updateReminder(_ change: (inout ReviewReminder) -> Void) {
+        change(&reminder)
+        UserDefaults.standard.set(try? JSONEncoder().encode(reminder), forKey: "reviewReminder")
+    }
+}
