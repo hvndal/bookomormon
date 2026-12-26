@@ -85,3 +85,13 @@ To fix before building:
   descriptively in the subtitle, keywords and description, and to link to Gospel Library.
 - Awaiting a reply. The site terms mention about 45 days for requests, and the Church
   directs third parties to https://permissions.churchofjesuschrist.org/
+
+## App design (Figma)
+
+File: https://www.figma.com/design/hCNnda87ALvR4eT2pAVl6I
+
+- Page "App screens": 21 iPhone screens (onboarding, unlock, timeline, atlas, records, reader, search, reading plan, settings, widgets) with clickable prototype flows and timeline animations on key screens.
+- Page "Art direction & motion": colours, type and the motion spec, including Reduce Motion behaviour.
+- Content in the screens is sample content. Check event dates, lineage and map placement before building.
+- Not designed yet: light appearance, large Dynamic Type sizes, translated layouts, purchase-success animation.
+- Not checked yet: the prototype clicked through by hand, the animations played back.
