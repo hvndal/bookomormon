@@ -77,3 +77,11 @@ To fix before building:
   ChronoPlates, PlatesAtlas, CronoAtlas.
 - "Scripture Atlas" is already an app (Oneekz Productions). Do not use it.
 - Not checked: other countries' App Stores, similar-sounding marks, domains.
+
+## Permission request
+
+- 2026-12-26: emailed the Church's Intellectual Property Division
+  (cor-intellectualproperty@ChurchofJesusChrist.org) asking to use "Book of Mormon"
+  descriptively in the subtitle, keywords and description, and to link to Gospel Library.
+- Awaiting a reply. The site terms mention about 45 days for requests, and the Church
+  directs third parties to https://permissions.churchofjesuschrist.org/
