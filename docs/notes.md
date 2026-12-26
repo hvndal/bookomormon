@@ -34,8 +34,34 @@ go through a JSON pipeline.
   without written permission (reply takes about 45 days or more), and list "Book of Mormon"
   and "Mormon" as its trademarks: https://www.churchofjesuschrist.org/legal/terms-of-use
 
+## Research doc (read 2026-12-26)
+
+Source: the owner's Google Doc "Book of Mormon App Market Research, ASO Playbook,
+Volume-First Pricing, and Master Build Prompt"
+https://docs.google.com/document/d/18SQPvO8ORZ-n32UHPmBmMCJvxcVFyxdUzLc5ah2YmC4
+
+What it proposes:
+- Product: offline visual atlas of the Book of Mormon (timeline with flashbacks, internal
+  relative map, people and plates graph, reader with search, widgets).
+- Price: free download, one-time unlock about $4.99 / $2.49 / $1.49 by market, Family
+  Sharing, no ads, no subscription. Free tier: full English reader, atlas up to Enos.
+- Tech: SwiftUI (iOS 17+), bundled SQLite with FTS5, SwiftData with CloudKit, StoreKit 2.
+- Text: public-domain English bundled; other languages link out to Gospel Library.
+- Timing: launch Q1-Q2 2027 in 14 locales, ahead of the 2028 curriculum year.
+- Includes a build prompt. Not run yet.
+
+To fix before building:
+- The suggested text source, bcbooks/scriptures-json, matches the 2013 edition according
+  to its own README, not 1920: https://github.com/bcbooks/scriptures-json
+- The store listings put "Book of Mormon", "Mormon", "LDS" and "Come, Follow Me" in names
+  and keywords. Apple guidelines 2.3.7 and 5.2.1 bar trademarked terms there without
+  permission: https://developer.apple.com/app-store/review/guidelines/
+- The pricing scenario comparison table is missing.
+- Source 34, cited for the listing checks, has no real URL. The lengths themselves were
+  recounted here and are within Apple's limits.
+- Other figures and competitor claims in the doc have not been checked.
+
 ## Open questions
 
-- Is the app paid or free?
-- Where will the scripture text come from?
-- What should the app do that the Church's free app does not?
+- Launch languages: the 3 core ones, or all 14 locales as the doc says?
+- Which 1920 (or earlier) text file will be used?
