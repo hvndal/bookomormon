@@ -95,3 +95,11 @@ File: https://www.figma.com/design/hCNnda87ALvR4eT2pAVl6I
 - Content in the screens is sample content. Check event dates, lineage and map placement before building.
 - Not designed yet: light appearance, large Dynamic Type sizes, translated layouts, purchase-success animation.
 - Not checked yet: the prototype clicked through by hand, the animations played back.
+
+## Design update: day mode, paintings, extras
+
+- Day mode is the default; night kept (four sample screens in Figma).
+- Art: public-domain paintings from The Met Open Access (Lane, Cole, Church, Kensett), cropped. Figma AI image credits are exhausted until 2027-01-01.
+- Added: Lock Screen widgets and notifications, reminder settings (all off by default), large home screen widgets, tip jar.
+- Proposed pricing: free, $4.99 one-time unlock ($2.49 LATAM, $1.49 emerging); optional tips $1.99 / $4.99 / $9.99 through in-app purchase, unlocking nothing.
+- Ideas not designed yet: shareable verse cards, read-aloud with the system voice, family map quiz.
