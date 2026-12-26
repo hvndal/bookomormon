@@ -110,3 +110,9 @@ File: https://www.figma.com/design/hCNnda87ALvR4eT2pAVl6I
 - Verse cards designed: square and story, four paintings, reached from the verse menu.
 - V1 scope: English, reader and search, timeline, atlas map, verse cards, day/night, one widget, unlock and tips. Target: TestFlight in week one, release in weeks two to three.
 - Blockers: Apple Developer enrollment, Paid Apps agreement, a Mac with Xcode, a public-domain text edition, a support email address.
+
+## Painting library and store shots
+
+- Owner reports Apple Developer enrollment and the related setup steps are done (not checked from here).
+- Figma: gallery, painting view, collage welcome screen, three App Store screenshot frames (430x932, export at 3x).
+- Painting library: twelve works from The Met Open Access, all public domain, frames trimmed. Cole: View on the Catskill; The Mountain Ford; Clouds. Gifford: Tivoli; Isola Bella in Lago Maggiore; A Gorge in the Mountains. Cropsey: The Valley of Wyoming. Inness: Spring Blossoms, Montclair; Delaware Water Gap. Church: The Aegean Sea. Bierstadt: Mountain Scene. Kensett: Lake George, Free Study.
