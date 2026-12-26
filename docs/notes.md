@@ -64,6 +64,7 @@ To fix before building:
 ## Open questions
 
 - Launch languages: the 3 core ones, or all 14 locales as the doc says?
+- Working name: Nephite Atlas. New listings in docs/store-listing.md.
 - Which 1920 (or earlier) text file will be used?
 
 ## Name check (2026-12-26, screening only, not legal clearance)
