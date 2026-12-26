@@ -103,3 +103,10 @@ File: https://www.figma.com/design/hCNnda87ALvR4eT2pAVl6I
 - Added: Lock Screen widgets and notifications, reminder settings (all off by default), large home screen widgets, tip jar.
 - Proposed pricing: free, $4.99 one-time unlock ($2.49 LATAM, $1.49 emerging); optional tips $1.99 / $4.99 / $9.99 through in-app purchase, unlocking nothing.
 - Ideas not designed yet: shareable verse cards, read-aloud with the system voice, family map quiz.
+
+## Tips, verse cards and version 1 plan
+
+- Tips: $4.99 consumable, quantity 1-10; supporter tiers $99.99 and $499.99 (non-consumable, restorable) with update letters and suggestions. This replaces the $1.99/$4.99/$9.99 tiers above.
+- Verse cards designed: square and story, four paintings, reached from the verse menu.
+- V1 scope: English, reader and search, timeline, atlas map, verse cards, day/night, one widget, unlock and tips. Target: TestFlight in week one, release in weeks two to three.
+- Blockers: Apple Developer enrollment, Paid Apps agreement, a Mac with Xcode, a public-domain text edition, a support email address.
