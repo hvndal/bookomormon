@@ -36,6 +36,12 @@ jobs:
           xcrun simctl launch "$device" com.example.scriptureatlas -welcomed YES
           sleep 15
           xcrun simctl io "$device" screenshot shots/timeline.png
+          for tab in atlas read gallery; do
+            xcrun simctl terminate "$device" com.example.scriptureatlas
+            xcrun simctl launch "$device" com.example.scriptureatlas -welcomed YES -startTab $tab
+            sleep 12
+            xcrun simctl io "$device" screenshot shots/$tab.png
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: screenshots

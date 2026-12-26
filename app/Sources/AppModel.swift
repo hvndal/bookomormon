@@ -40,6 +40,15 @@ final class AppModel {
         scripture = Scripture(tsv: tsv)
         let data = UserDefaults.standard.data(forKey: "reviewReminder")
         reminder = data.flatMap { try? JSONDecoder().decode(ReviewReminder.self, from: $0) } ?? ReviewReminder()
+        #if DEBUG
+        // Lets the build's screenshot step open a given tab: -startTab atlas|read|gallery
+        switch UserDefaults.standard.string(forKey: "startTab") {
+        case "atlas": tab = .atlas
+        case "read": tab = .read
+        case "gallery": tab = .gallery
+        default: break
+        }
+        #endif
     }
 
     func open(_ ref: ChapterRef) {

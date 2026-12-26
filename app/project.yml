@@ -23,7 +23,6 @@ targets:
     sources:
       - Sources
       - Shared
-    resources:
       - Resources/Assets.xcassets
     preBuildScripts:
       - name: Copy text
