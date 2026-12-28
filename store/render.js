@@ -19,10 +19,11 @@ body{overflow:hidden;background:#FBF8F1;font-family:Garamond,serif;color:#3A2C10
 .abs{position:absolute}
 h1{font-family:Cinzel;font-weight:700;line-height:1.14;text-align:center;text-wrap:balance}
 p{font-style:italic;text-align:center}
-.phone{position:absolute;border-radius:11.5% / 5.3%;background:#14110c;padding:1.9%;
+.phone{position:absolute;border-radius:11.5% / 5.3%;background:#14110c;
   box-shadow:0 60px 120px rgba(40,25,5,.45),0 0 0 3px #C9A24E}
 .phone img{display:block;width:100%;border-radius:10% / 4.6%}
-.paint{position:absolute;object-fit:cover}
+.paint{position:absolute;overflow:hidden}
+.paint img{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover}
 `;
 function version(name) {
   const dir = fs.readdirSync(fonts).find(d => d.startsWith(`fontsource-${name}-`) && !d.endsWith('.tgz'));
@@ -32,17 +33,18 @@ function version(name) {
 // One painted sky and land running behind all six screenshots.
 function panorama(width, height) {
   const pieces = ['full11396.jpg', 'full10497.jpg', 'full10481.jpg', 'full11325.jpg'];
-  const each = width / pieces.length, blend = 420;
+  const each = width / pieces.length, blend = 560;
   return pieces.map((p, i) => {
+    // Each painting starts `blend` pixels under its neighbour and fades in across that overlap.
     const left = i * each - (i ? blend : 0), w = each + (i ? blend : 0) + 2;
-    const mask = i ? `-webkit-mask-image:linear-gradient(90deg,transparent,#000 ${blend * 2}px);` : '';
-    return `<img class="paint" src="${paint(p)}" style="left:${left}px;top:${height * 0.2}px;width:${w}px;height:${height * 0.8}px;${mask}">`;
+    const mask = i ? `-webkit-mask-image:linear-gradient(90deg,transparent,#000 ${blend}px);` : '';
+    return `<div class="paint" style="left:${left}px;top:${height * 0.2}px;width:${w}px;height:${height * 0.8}px;${mask}"><img src="${paint(p)}"></div>`;
   }).join('') +
   `<div class="abs" style="inset:0;background:linear-gradient(#FBF8F1 0,#FBF8F1 ${height * 0.2}px,rgba(251,248,241,0) ${height * 0.46}px)"></div>`;
 }
 
 const phone = (name, x, y, w, tilt = 0) =>
-  `<div class="phone" style="left:${x - w / 2}px;top:${y}px;width:${w}px;transform:rotate(${tilt}deg)"><img src="${shot(name)}"></div>`;
+  `<div class="phone" style="left:${x - w / 2}px;top:${y}px;width:${w}px;padding:${w * 0.022}px;transform:rotate(${tilt}deg)"><img src="${shot(name)}"></div>`;
 
 const W = 1320, H = 2868;
 const panels = [
@@ -73,7 +75,7 @@ function screenshots() {
 
 function header(w, h, safe, withPhones) {
   const cx = safe.x + safe.w / 2;
-  let body = `<img class="paint" src="${paint('full10497.jpg')}" style="left:0;top:0;width:${w}px;height:${h}px;object-position:50% 58%">
+  let body = `<div class="paint" style="left:0;top:0;width:${w}px;height:${h}px"><img src="${paint('full10497.jpg')}" style="object-position:50% 58%"></div>
   <div class="abs" style="inset:0;background:radial-gradient(ellipse ${safe.w * 0.75}px ${safe.h * 0.8}px at ${cx}px ${safe.y + (withPhones ? safe.h * 0.2 : safe.h / 2)}px,rgba(251,248,241,.94),rgba(251,248,241,0))"></div>`;
   if (withPhones) {
     body += `<div class="abs" style="left:${safe.x}px;top:${safe.y}px;width:${safe.w}px"><h1 style="font-size:150px">Nephite Atlas</h1><p style="font-size:70px">Scripture maps, timeline and reader</p></div>` +
