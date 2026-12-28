@@ -15,6 +15,12 @@ The upload runs on a GitHub Mac, so no Mac of your own is needed. Do these once.
    - `APPLE_TEAM_ID`: your Team ID, from developer.apple.com > Account > Membership details
 4. **Run it.** Actions tab > TestFlight > Run workflow.
 
+For purchases to work in the test build, also accept the **Paid Apps** agreement (App Store
+Connect > Business) and create these in-app purchases on the app record:
+`unlock.full` (non-consumable, $4.99), `tip.casserole` (consumable, $4.99),
+`supporter.ward` (non-consumable, $99.99), `supporter.stake` (non-consumable, $499.99).
+Without them, prices show as a dash and buying fails.
+
 The repo is public. Secrets stay hidden, but never put the key in a file or a chat.
 
 The build carries **preview scripture text** that has not been checked, so it is marked for

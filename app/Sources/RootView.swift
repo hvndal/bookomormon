@@ -73,8 +73,9 @@ struct Painting: View {
     let name: String
     var body: some View {
         Color.clear
-            .overlay(Image(name).resizable().scaledToFill())
+            .overlay(Image(name).resizable().scaledToFill().allowsHitTesting(false))
             .clipped()
+            .contentShape(Rectangle())
             .accessibilityHidden(true)
     }
 }

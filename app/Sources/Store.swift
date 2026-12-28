@@ -24,8 +24,8 @@ final class Store {
                 for await result in Transaction.updates { await self?.handle(result) }
             }
         }
-        await loadProducts()
         await refreshOwned()
+        await loadProducts()
     }
 
     func loadProducts() async {
@@ -33,7 +33,7 @@ final class Store {
             let loaded = try await Product.products(for: ProductID.all)
             products = Dictionary(uniqueKeysWithValues: loaded.map { ($0.id, $0) })
         } catch {
-            message = "The App Store could not be reached."
+            // Shown only if a purchase is then attempted.
         }
     }
 
@@ -43,6 +43,7 @@ final class Store {
         guard purchasing == nil else { return }
         purchasing = id
         defer { purchasing = nil }
+        if products[id] == nil { await loadProducts() }
         guard let product = products[id] else {
             message = "This item is not available right now."
             return

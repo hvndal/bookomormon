@@ -40,6 +40,7 @@ struct VerseCard: View {
 struct VerseCardScreen: View {
     let verse: Verse
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var painting = "river"
     @State private var shape = CardShape.square
     @State private var rendered: Image?
@@ -47,12 +48,16 @@ struct VerseCardScreen: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                VerseCard(verse: verse, painting: painting, shape: shape)
-                    .id(painting)
-                    .transition(.opacity)
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
-                    .scaleEffect(shape == .story ? 0.65 : 0.92)
-                    .frame(maxHeight: .infinity)
+                // Scale the card to whatever room is left, so the controls never leave the screen.
+                GeometryReader { geo in
+                    let scale = min(geo.size.width / shape.size.width, geo.size.height / shape.size.height)
+                    VerseCard(verse: verse, painting: painting, shape: shape)
+                        .id(painting)
+                        .transition(.opacity)
+                        .clipShape(RoundedRectangle(cornerRadius: 20))
+                        .scaleEffect(scale)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                }
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
                         ForEach(cardPaintings, id: \.self) { name in
@@ -67,7 +72,7 @@ struct VerseCardScreen: View {
                         }
                     }
                 }
-                Picker("Shape", selection: $shape.animation(Motion.medium)) {
+                Picker("Shape", selection: $shape.animation(reduceMotion ? nil : Motion.medium)) {
                     ForEach(CardShape.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)

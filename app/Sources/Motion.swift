@@ -42,35 +42,45 @@ private struct Arrival: ViewModifier {
 struct PlateBurst: View {
     let trigger: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var rising = false
-    @State private var visible = false
+
+    private struct Frame {
+        var rise = 0.0
+        var opacity = 0.0
+    }
 
     var body: some View {
-        ZStack {
-            if visible {
-                ForEach(0..<14, id: \.self) { i in
-                    RoundedRectangle(cornerRadius: 3)
-                        .fill(Theme.gold)
-                        .frame(width: 14, height: 18)
-                        .rotationEffect(.degrees(rising ? Double(i * 47 % 90) - 45 : 0))
-                        .offset(x: CGFloat((i * 61) % 280) - 140,
-                                y: rising ? -CGFloat(180 + (i * 53) % 220) : 60)
-                        .opacity(rising ? 0 : 1)
+        if !reduceMotion {
+            Color.clear
+                .frame(height: 1)
+                .keyframeAnimator(initialValue: Frame(), trigger: trigger) { content, frame in
+                    content.overlay(alignment: .bottom) { plates(frame) }
+                } keyframes: { _ in
+                    KeyframeTrack(\.rise) {
+                        CubicKeyframe(1, duration: 1.3)
+                    }
+                    KeyframeTrack(\.opacity) {
+                        LinearKeyframe(1, duration: 0.15)
+                        LinearKeyframe(1, duration: 0.55)
+                        LinearKeyframe(0, duration: 0.6)
+                    }
                 }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private func plates(_ frame: Frame) -> some View {
+        ZStack {
+            ForEach(0..<14, id: \.self) { i in
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(Theme.gold)
+                    .frame(width: 14, height: 18)
+                    .rotationEffect(.degrees(frame.rise * (Double(i * 47 % 90) - 45)))
+                    .offset(x: CGFloat((i * 61) % 280) - 140,
+                            y: 60 - CGFloat(frame.rise) * CGFloat(240 + (i * 53) % 220))
             }
         }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-        .onChange(of: trigger) {
-            guard !reduceMotion else { return }
-            visible = true
-            rising = false
-            withAnimation(.easeOut(duration: 1.3).delay(0.05)) { rising = true }
-            Task {
-                try? await Task.sleep(for: .seconds(1.5))
-                visible = false
-            }
-        }
+        .opacity(frame.opacity)
     }
 }
 

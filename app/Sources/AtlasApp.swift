@@ -9,6 +9,7 @@ struct AtlasApp: App {
     @AppStorage("nightMode") private var nightMode = false
     @AppStorage("welcomed") private var welcomed = false
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init() {
         func serif(_ style: UIFont.TextStyle) -> UIFont {
@@ -28,7 +29,7 @@ struct AtlasApp: App {
                     RootView().transition(.opacity)
                 } else {
                     WelcomeView { withAnimation(Motion.large) { welcomed = true } }
-                        .transition(.asymmetric(insertion: .identity, removal: .opacity.combined(with: .scale(scale: 1.04))))
+                        .transition(.asymmetric(insertion: .identity, removal: reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 1.04))))
                         .zIndex(1)
                 }
             }

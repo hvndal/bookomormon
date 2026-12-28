@@ -15,6 +15,8 @@ BOOKS = ["1 Nephi", "2 Nephi", "Jacob", "Enos", "Jarom", "Omni", "Words of Mormo
 NUMBERED = re.compile(r"(?<![\d:])(\d{1,3}):(\d{1,2})(?![\d:]) ")
 NAMES = "|".join(sorted(BOOKS, key=len, reverse=True))
 HEADING = re.compile(r"^(?:THE BOOK OF |THE )?(%s)( Chapter \d+)?$" % NAMES, re.IGNORECASE)
+# Title pages between books; their text must not stick to the previous verse.
+TITLE = re.compile(r"^(THE (FIRST|SECOND|THIRD|FOURTH) BOOK OF NEPHI|(THIRD|FOURTH) NEPHI|THIRD BOOK OF NEPHI|THE BOOK OF [A-Z ]+|THE WORDS OF MORMON)\b")
 PREFIX = re.compile(r"^(%s) (?=\d+:\d+ )" % NAMES)
 INLINE_PREFIX = re.compile(r"(?<=[.;:!?] )(%s) (?=\d+:\d+)" % NAMES)
 CANONICAL = {b.upper(): b for b in BOOKS}
@@ -38,6 +40,10 @@ def parse(raw):
             book, current = prefix.group(1), None
             line = line[prefix.end():]
         heading = HEADING.match(line)
+        if not heading and TITLE.match(line):
+            flush()
+            book, current = None, None
+            continue
         if heading:
             flush()
             book, current = CANONICAL[heading.group(1).upper()], None

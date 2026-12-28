@@ -40,6 +40,7 @@ struct PaywallScreen: View {
         }
         .background(Theme.background)
         .sensoryFeedback(.success, trigger: store.successCount)
+        .task { await store.loadProducts() }
         .onChange(of: store.unlocked) { _, unlocked in
             guard unlocked else { return }
             withAnimation(Motion.medium) { done = true }
@@ -81,10 +82,13 @@ struct TipJarScreen: View {
                 .sensoryFeedback(.selection, trigger: quantity)
             }
             Section("Supporters") {
+                // Perks are only promised when there is a working way to deliver them.
                 tier(ProductID.ward, "Feed the whole ward",
-                     "Full unlock, update letters, early peeks, suggestions")
+                     AppConfig.supportEmail.isEmpty ? "Includes the full unlock, with our thanks"
+                     : "Full unlock, and your suggestions by email")
                 tier(ProductID.stake, "Feed the whole stake",
-                     "All of that, a say in what comes next, and a reply from the builder")
+                     AppConfig.supportEmail.isEmpty ? "Includes the full unlock, with our deepest thanks"
+                     : "Full unlock, suggestions by email, and a reply from the builder")
             }
             if store.isSupporter, let url = suggestionURL {
                 Section { Button("Email a suggestion") { openURL(url) } }
@@ -101,7 +105,7 @@ struct TipJarScreen: View {
         .overlay(alignment: .bottom) { PlateBurst(trigger: store.successCount) }
         .sensoryFeedback(.success, trigger: store.successCount)
         .onChange(of: store.successCount) { store.message = "Thank you. That means a lot." }
-        .storeMessage(store)
+        .task { await store.loadProducts() }
     }
 
     private var suggestionURL: URL? {

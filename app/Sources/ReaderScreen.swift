@@ -52,6 +52,7 @@ struct ChapterView: View {
     @State private var cardVerse: Verse?
     @State private var copies = 0
     @State private var showCopied = false
+    @State private var hideCopied: Task<Void, Never>?
 
     var body: some View {
         ScrollView {
@@ -100,8 +101,10 @@ struct ChapterView: View {
     private func copied() {
         copies += 1
         withAnimation(Motion.small) { showCopied = true }
-        Task {
+        hideCopied?.cancel()
+        hideCopied = Task {
             try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled else { return }
             withAnimation(Motion.small) { showCopied = false }
         }
     }
