@@ -30,9 +30,11 @@ struct WelcomeView: View {
     var body: some View {
         VStack(spacing: 16) {
             HStack(spacing: 8) {
-                column([("painting03", 180), ("painting09", 230)])
-                column([("painting01", 250), ("painting06", 160)])
+                column([("painting03", 180), ("painting09", 230)]).offset(y: drift(-22))
+                column([("painting01", 250), ("painting06", 160)]).offset(y: drift(22))
             }
+            // One slow drift as the page opens, then still.
+            .animation(.smooth(duration: 1.6), value: shown)
             .padding(.horizontal, 8)
             .frame(maxHeight: .infinity, alignment: .bottom)
             .clipped()
@@ -50,15 +52,17 @@ struct WelcomeView: View {
         .onAppear { shown = true }
     }
 
+    private func drift(_ distance: CGFloat) -> CGFloat {
+        shown || reduceMotion ? 0 : distance
+    }
+
     private func column(_ items: [(String, CGFloat)]) -> some View {
         VStack(spacing: 8) {
             ForEach(Array(items.enumerated()), id: \.offset) { index, item in
                 Painting(name: item.0)
                     .frame(height: item.1)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .opacity(shown ? 1 : 0)
-                    .offset(y: shown || reduceMotion ? 0 : 24)
-                    .animation(.easeOut(duration: 0.7).delay(Double(index) * 0.15), value: shown)
+                    .arrives(shown, delay: Double(index) * 0.18, travel: 28)
             }
         }
     }

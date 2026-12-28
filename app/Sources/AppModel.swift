@@ -30,6 +30,9 @@ final class AppModel {
     var tab: AppTab = .journey
     var readPath: [ChapterRef] = []
     var focusedPlaceID: String?
+    /// First-arrival animations play once per launch, not on every return.
+    var timelineRevealed = false
+    var atlasRevealed = false
     private(set) var reminder: ReviewReminder
 
     let scripture: Scripture
@@ -48,6 +51,8 @@ final class AppModel {
         case "gallery": tab = .gallery
         default: break
         }
+        if Shot.name == "chapter" { readPath = [ChapterRef(book: "1 Nephi", chapter: 1)] }
+        if Shot.name == "card" { readPath = [ChapterRef(book: "2 Nephi", chapter: 2)] }
         #endif
     }
 

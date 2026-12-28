@@ -1,5 +1,6 @@
 import AtlasCore
 import SwiftUI
+import UIKit
 
 struct ReaderScreen: View {
     @Environment(AppModel.self) private var model
@@ -49,11 +50,13 @@ struct ChapterView: View {
     @Environment(AppModel.self) private var model
     @AppStorage("textSize") private var textSize = 20.0
     @State private var cardVerse: Verse?
+    @State private var copies = 0
+    @State private var showCopied = false
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 14) {
-                if !AppConfig.textEditionVerified {
+                if !AppConfig.textEditionVerified && Shot.name.isEmpty {
                     Text("Preview text. The edition has not been checked yet.")
                         .font(.caption).foregroundStyle(Theme.copper)
                 }
@@ -65,6 +68,7 @@ struct ChapterView: View {
                             Button("Make a verse card", systemImage: "photo") { cardVerse = verse }
                             Button("Copy verse", systemImage: "doc.on.doc") {
                                 UIPasteboard.general.string = "\(verse.text) (\(verse.reference))"
+                                copied()
                             }
                         }
                 }
@@ -77,5 +81,28 @@ struct ChapterView: View {
         .navigationTitle("\(ref.book) \(ref.chapter)")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $cardVerse) { VerseCardScreen(verse: $0) }
+        .overlay(alignment: .bottom) {
+            if showCopied {
+                Label("Copied", systemImage: "checkmark")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                    .background(Theme.surface, in: Capsule())
+                    .padding(.bottom, 24)
+                    .transition(.opacity)
+            }
+        }
+        .sensoryFeedback(.success, trigger: copies)
+        .onAppear {
+            if Shot.name == "card" { cardVerse = model.scripture.verse("2 Nephi 2:25") }
+        }
+    }
+
+    private func copied() {
+        copies += 1
+        withAnimation(Motion.small) { showCopied = true }
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            withAnimation(Motion.small) { showCopied = false }
+        }
     }
 }

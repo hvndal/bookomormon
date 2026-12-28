@@ -1,4 +1,4 @@
-name: iOS build
+name: iOS build and screenshots
 # Run by hand from the Actions tab, so pushes don't use up Mac build minutes.
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Core tests
@@ -21,27 +21,33 @@ jobs:
           set -o pipefail
           xcodebuild -project app/Atlas.xcodeproj -scheme Atlas -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build | tee build.log | tail -40
-          grep -E "error:|warning: .*Sources" build.log | head -40 || true
-      - name: Launch in a simulator and take screenshots
+          grep -E "error:|warning: .*(Sources|Shared|Widget)/" build.log | head -40 || true
+      - name: Screenshots on a large iPhone
         run: |
-          device=$(xcrun simctl list devices available | grep -m1 -E "^ +iPhone" | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          app=com.hvndal.scriptureatlas
+          device=$(xcrun simctl list devices available | grep -m1 -E "iPhone [0-9]+ Pro Max" | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          test -n "$device"
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
+          xcrun simctl status_bar "$device" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           xcrun simctl install "$device" dd/Build/Products/Debug-iphonesimulator/Atlas.app
           mkdir shots
-          xcrun simctl launch "$device" com.example.scriptureatlas
-          sleep 25
-          xcrun simctl io "$device" screenshot shots/welcome.png
-          xcrun simctl terminate "$device" com.example.scriptureatlas
-          xcrun simctl launch "$device" com.example.scriptureatlas -welcomed YES
-          sleep 15
-          xcrun simctl io "$device" screenshot shots/timeline.png
-          for tab in atlas read gallery; do
-            xcrun simctl terminate "$device" com.example.scriptureatlas
-            xcrun simctl launch "$device" com.example.scriptureatlas -welcomed YES -startTab $tab
-            sleep 12
-            xcrun simctl io "$device" screenshot shots/$tab.png
-          done
+          shoot() {
+            name=$1; shift
+            xcrun simctl terminate "$device" $app 2>/dev/null || true
+            xcrun simctl launch "$device" $app "$@"
+            sleep 14
+            xcrun simctl io "$device" screenshot "shots/$name.png"
+          }
+          shoot welcome
+          shoot timeline -welcomed YES -unlockAll YES -shot plain
+          shoot chronological -welcomed YES -unlockAll YES -shot chronological
+          shoot atlas -welcomed YES -unlockAll YES -startTab atlas -shot plain
+          shoot place -welcomed YES -unlockAll YES -startTab atlas -shot place
+          shoot chapter -welcomed YES -startTab read -shot chapter
+          shoot card -welcomed YES -startTab read -shot card
+          shoot gallery -welcomed YES -startTab gallery -shot plain
+          shoot night -welcomed YES -unlockAll YES -nightMode YES -shot plain
       - uses: actions/upload-artifact@v4
         with:
           name: screenshots

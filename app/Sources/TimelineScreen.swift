@@ -6,45 +6,82 @@ struct TimelineScreen: View {
     @Environment(Store.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
-    @State private var order: TimelineOrder = .book
+    @State private var order: TimelineOrder = Shot.name == "chronological" ? .happened : .book
+    @Namespace private var zoom
     @State private var showSettings = false
     @State private var showPaywall = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVStack(spacing: 10) {
-                    Picker("Order", selection: $order.animation(reduceMotion ? nil : .spring(duration: 0.6))) {
+                LazyVStack(spacing: 0) {
+                    Picker("Order", selection: $order.animation(reduceMotion ? nil : Motion.large)) {
                         Text("Book order").tag(TimelineOrder.book)
                         Text("As it happened").tag(TimelineOrder.happened)
                     }
                     .pickerStyle(.segmented)
+                    .padding(.bottom, 10)
 
                     if model.reminder.shouldShow(at: .now), let url = AppConfig.writeReviewURL {
                         reviewCard(url)
+                            .padding(.bottom, 10)
+                            .transition(reduceMotion ? .opacity : .move(edge: .trailing).combined(with: .opacity))
                     }
 
-                    ForEach(Timeline.sorted(Timeline.events, by: order)) { event in
-                        if Access.canOpen(book: event.book, unlocked: store.unlocked) {
-                            NavigationLink(value: event) { row(event, locked: false) }
-                        } else {
-                            Button { showPaywall = true } label: { row(event, locked: true) }
+                    let events = Timeline.sorted(Timeline.events, by: order)
+                    ForEach(events) { event in
+                        let index = events.firstIndex(of: event) ?? 0
+                        HStack(alignment: .top, spacing: 12) {
+                            rail(event, index: index)
+                            Group {
+                                if Access.canOpen(book: event.book, unlocked: store.unlocked) {
+                                    NavigationLink(value: event) { row(event, locked: false) }
+                                        .zoomSource(event.id, in: zoom)
+                                } else {
+                                    Button { showPaywall = true } label: { row(event, locked: true) }
+                                }
+                            }
+                            .buttonStyle(CardPressStyle())
+                            .padding(.bottom, 10)
                         }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .arrives(model.timelineRevealed, delay: Double(min(index, 5)) * 0.07)
                     }
                 }
                 .padding(16)
-                .buttonStyle(.plain)
             }
+            .onAppear { model.timelineRevealed = true }
+            .sensoryFeedback(.selection, trigger: order)
             .background(Theme.background)
             .navigationTitle("Timeline")
             .toolbar {
                 Button { showSettings = true } label: { Image(systemName: "gearshape") }
                     .accessibilityLabel("Settings")
             }
-            .navigationDestination(for: TimelineEvent.self) { EventDetail(event: $0) }
+            .navigationDestination(for: TimelineEvent.self) { event in
+                EventDetail(event: event).zoomDestination(event.id, in: zoom)
+            }
             .sheet(isPresented: $showSettings) { SettingsScreen() }
             .sheet(isPresented: $showPaywall) { PaywallScreen() }
         }
+    }
+
+    /// The gold rail runs down the list and draws itself the first time.
+    private func rail(_ event: TimelineEvent, index: Int) -> some View {
+        let isFlashback = order == .book && event.flashbackNote != nil
+        return ZStack(alignment: .top) {
+            Rectangle()
+                .fill(Theme.gold.opacity(0.5))
+                .frame(width: 3)
+                .scaleEffect(y: model.timelineRevealed || reduceMotion ? 1 : 0, anchor: .top)
+                .animation(Motion.trace.delay(Double(min(index, 5)) * 0.12), value: model.timelineRevealed)
+            Circle()
+                .fill(isFlashback ? Theme.copper : Theme.gold)
+                .frame(width: 13, height: 13)
+                .padding(.top, 20)
+        }
+        .frame(width: 13)
+        .accessibilityHidden(true)
     }
 
     private func row(_ event: TimelineEvent, locked: Bool) -> some View {
@@ -75,7 +112,7 @@ struct TimelineScreen: View {
                     openURL(url)
                 }
                 .buttonStyle(.borderedProminent)
-                Button("Not now") { model.dismissReviewCard() }.buttonStyle(.borderless)
+                Button("Not now") { withAnimation(Motion.medium) { model.dismissReviewCard() } }.buttonStyle(.borderless)
             }
         }
         .cardStyle()

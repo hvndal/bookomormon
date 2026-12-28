@@ -23,6 +23,7 @@ struct Artwork: Identifiable, Hashable {
 
 struct GalleryScreen: View {
     @State private var selected: Artwork?
+    @Namespace private var zoom
 
     var body: some View {
         NavigationStack {
@@ -37,7 +38,9 @@ struct GalleryScreen: View {
             }
             .background(Theme.background)
             .navigationTitle("The gallery")
-            .fullScreenCover(item: $selected) { PaintingView(art: $0) }
+            .fullScreenCover(item: $selected) { art in
+                PaintingView(art: art).zoomDestination(art.id, in: zoom)
+            }
         }
     }
 
@@ -49,7 +52,9 @@ struct GalleryScreen: View {
                     Painting(name: art.id)
                         .frame(height: heights[index % heights.count])
                         .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .zoomSource(art.id, in: zoom)
                 }
+                .buttonStyle(CardPressStyle())
                 .accessibilityLabel("\(art.title), \(art.credit)")
             }
         }

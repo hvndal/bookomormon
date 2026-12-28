@@ -1,5 +1,6 @@
 import AtlasCore
 import SwiftUI
+import UIKit
 
 @main
 struct AtlasApp: App {
@@ -9,10 +10,27 @@ struct AtlasApp: App {
     @AppStorage("welcomed") private var welcomed = false
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        func serif(_ style: UIFont.TextStyle) -> UIFont {
+            let base = UIFontDescriptor.preferredFontDescriptor(withTextStyle: style)
+            let descriptor = base.withDesign(.serif)?.withSymbolicTraits(.traitBold) ?? base
+            return UIFont(descriptor: descriptor, size: 0)
+        }
+        let heading = UIColor(Theme.heading)
+        UINavigationBar.appearance().largeTitleTextAttributes = [.font: serif(.largeTitle), .foregroundColor: heading]
+        UINavigationBar.appearance().titleTextAttributes = [.font: serif(.headline), .foregroundColor: heading]
+    }
+
     var body: some Scene {
         WindowGroup {
-            Group {
-                if welcomed { RootView() } else { WelcomeView { welcomed = true } }
+            ZStack {
+                if welcomed {
+                    RootView().transition(.opacity)
+                } else {
+                    WelcomeView { withAnimation(Motion.large) { welcomed = true } }
+                        .transition(.asymmetric(insertion: .identity, removal: .opacity.combined(with: .scale(scale: 1.04))))
+                        .zIndex(1)
+                }
             }
             .environment(model)
             .environment(store)

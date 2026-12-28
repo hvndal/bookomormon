@@ -8,8 +8,12 @@ final class Store {
     private(set) var products: [String: Product] = [:]
     private(set) var owned: Set<String> = []
     var message: String?
+    /// The product being bought right now, so its button can show progress.
+    private(set) var purchasing: String?
+    /// Goes up only when a purchase is verified, to drive the success haptic.
+    private(set) var successCount = 0
 
-    var unlocked: Bool { owned.contains(where: ProductID.grantsUnlock) }
+    var unlocked: Bool { Shot.unlockAll || owned.contains(where: ProductID.grantsUnlock) }
     var isSupporter: Bool { owned.contains(ProductID.ward) || owned.contains(ProductID.stake) }
 
     private var updates: Task<Void, Never>?
@@ -36,6 +40,9 @@ final class Store {
     func price(_ id: String) -> String? { products[id]?.displayPrice }
 
     func buy(_ id: String, quantity: Int = 1) async {
+        guard purchasing == nil else { return }
+        purchasing = id
+        defer { purchasing = nil }
         guard let product = products[id] else {
             message = "This item is not available right now."
             return
@@ -44,8 +51,12 @@ final class Store {
             let options: Set<Product.PurchaseOption> = quantity > 1 ? [.quantity(quantity)] : []
             switch try await product.purchase(options: options) {
             case .success(let result):
+                guard case .verified = result else {
+                    message = "The App Store could not confirm the purchase."
+                    break
+                }
                 await handle(result)
-                if id == ProductID.casserole { message = "Thank you for the casserole!" }
+                successCount += 1
             case .pending:
                 message = "Your purchase is waiting for approval."
             case .userCancelled:

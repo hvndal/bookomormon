@@ -48,23 +48,26 @@ struct VerseCardScreen: View {
         NavigationStack {
             VStack(spacing: 16) {
                 VerseCard(verse: verse, painting: painting, shape: shape)
+                    .id(painting)
+                    .transition(.opacity)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
                     .scaleEffect(shape == .story ? 0.65 : 0.92)
                     .frame(maxHeight: .infinity)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
                         ForEach(cardPaintings, id: \.self) { name in
-                            Button { painting = name } label: {
+                            Button { withAnimation(Motion.medium) { painting = name } } label: {
                                 Painting(name: name).frame(width: 72, height: 72)
                                     .clipShape(RoundedRectangle(cornerRadius: 12))
                                     .overlay(RoundedRectangle(cornerRadius: 12)
                                         .stroke(Theme.gold, lineWidth: painting == name ? 3 : 0))
                             }
+                            .buttonStyle(CardPressStyle())
                             .accessibilityLabel("Painting")
                         }
                     }
                 }
-                Picker("Shape", selection: $shape) {
+                Picker("Shape", selection: $shape.animation(Motion.medium)) {
                     ForEach(CardShape.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
@@ -77,6 +80,7 @@ struct VerseCardScreen: View {
             }
             .padding(24)
             .background(Theme.background)
+            .sensoryFeedback(.selection, trigger: painting)
             .navigationTitle("Verse card")
             .toolbar { Button("Done") { dismiss() } }
             .onChange(of: "\(painting)-\(shape.rawValue)", initial: true) { render() }

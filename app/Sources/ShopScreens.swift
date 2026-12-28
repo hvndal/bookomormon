@@ -4,6 +4,7 @@ import SwiftUI
 struct PaywallScreen: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @State private var done = false
 
     var body: some View {
         ScrollView {
@@ -16,10 +17,20 @@ struct PaywallScreen: View {
                 }
                 Text("Pay once. No subscription. Reading and search stay free.")
                     .font(.footnote).foregroundStyle(Theme.muted)
-                Button(store.price(ProductID.unlock).map { "Unlock for \($0)" } ?? "Unlock") {
+                Button {
                     Task { await store.buy(ProductID.unlock) }
+                } label: {
+                    // The button carries the whole story: label, spinner, tick.
+                    if done {
+                        Image(systemName: "checkmark").font(.title2.bold())
+                    } else if store.purchasing == ProductID.unlock {
+                        ProgressView().tint(Theme.onGold)
+                    } else {
+                        Text(store.price(ProductID.unlock).map { "Unlock for \($0)" } ?? "Unlock")
+                    }
                 }
                 .buttonStyle(GoldButtonStyle())
+                .disabled(store.purchasing != nil || done)
                 .padding(.horizontal, 24)
                 Button("Restore purchase") { Task { await store.restore() } }
                 Button("Not now") { dismiss() }.foregroundStyle(Theme.muted)
@@ -28,7 +39,15 @@ struct PaywallScreen: View {
             .padding(.bottom, 24)
         }
         .background(Theme.background)
-        .onChange(of: store.unlocked) { _, unlocked in if unlocked { dismiss() } }
+        .sensoryFeedback(.success, trigger: store.successCount)
+        .onChange(of: store.unlocked) { _, unlocked in
+            guard unlocked else { return }
+            withAnimation(Motion.medium) { done = true }
+            Task {
+                try? await Task.sleep(for: .seconds(1))
+                dismiss()
+            }
+        }
         .storeMessage(store)
     }
 }
@@ -44,10 +63,22 @@ struct TipJarScreen: View {
                 Text("One person builds this. Tips keep it growing.").font(Theme.body)
             }
             Section("Casseroles") {
-                Stepper("\(quantity) × \(store.price(ProductID.casserole) ?? "—")", value: $quantity, in: 1...10)
-                Button("Give \(quantity == 1 ? "a casserole" : "\(quantity) casseroles")") {
-                    Task { await store.buy(ProductID.casserole, quantity: quantity) }
+                Stepper(value: $quantity.animation(Motion.small), in: 1...10) {
+                    Text("\(quantity) × \(store.price(ProductID.casserole) ?? "—")")
+                        .contentTransition(.numericText(value: Double(quantity)))
                 }
+                Button {
+                    Task { await store.buy(ProductID.casserole, quantity: quantity) }
+                } label: {
+                    HStack {
+                        Text("Give \(quantity == 1 ? "a casserole" : "\(quantity) casseroles")")
+                            .contentTransition(.numericText(value: Double(quantity)))
+                        Spacer()
+                        if store.purchasing == ProductID.casserole { ProgressView() }
+                    }
+                }
+                .disabled(store.purchasing != nil)
+                .sensoryFeedback(.selection, trigger: quantity)
             }
             Section("Supporters") {
                 tier(ProductID.ward, "Feed the whole ward",
@@ -67,6 +98,9 @@ struct TipJarScreen: View {
         .scrollContentBackground(.hidden)
         .background(Theme.background)
         .navigationTitle("Bring a casserole")
+        .overlay(alignment: .bottom) { PlateBurst(trigger: store.successCount) }
+        .sensoryFeedback(.success, trigger: store.successCount)
+        .onChange(of: store.successCount) { store.message = "Thank you. That means a lot." }
         .storeMessage(store)
     }
 

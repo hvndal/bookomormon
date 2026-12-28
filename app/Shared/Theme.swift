@@ -25,6 +25,37 @@ enum Theme {
     static let body = Font.system(.title3, design: .serif)
 }
 
+/// One set of motion values for the whole app: calm, unhurried, no bounce on screens.
+enum Motion {
+    static let press = Animation.easeOut(duration: 0.12)
+    static let small = Animation.easeOut(duration: 0.18)
+    static let medium = Animation.smooth(duration: 0.32)
+    static let large = Animation.smooth(duration: 0.55)
+    /// The journey drawing itself: rail, river and route.
+    static let trace = Animation.easeInOut(duration: 1.1)
+}
+
+/// Shrinks slightly under the finger. With Reduce Motion it only dims.
+struct Pressed: ViewModifier {
+    let isPressed: Bool
+    var scale = 0.96
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(isPressed && !reduceMotion ? scale : 1)
+            .opacity(isPressed ? 0.85 : 1)
+            .animation(Motion.press, value: isPressed)
+    }
+}
+
+/// For large cards and pictures.
+struct CardPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.modifier(Pressed(isPressed: configuration.isPressed, scale: 0.98))
+    }
+}
+
 struct GoldButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -32,7 +63,7 @@ struct GoldButtonStyle: ButtonStyle {
             .foregroundStyle(Theme.onGold)
             .frame(maxWidth: .infinity, minHeight: 54)
             .background(Theme.gold, in: Capsule())
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .modifier(Pressed(isPressed: configuration.isPressed))
     }
 }
 
