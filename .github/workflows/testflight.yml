@@ -1,11 +1,16 @@
 name: TestFlight
 on:
   workflow_dispatch:
+    inputs:
+      check_only:
+        description: Only check that the signing secrets exist
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
-  upload:
-    runs-on: macos-26-intel
+  secrets:
+    runs-on: ubuntu-latest
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -22,6 +27,16 @@ jobs:
             echo "::error::Missing repository secrets:$missing. See app/TESTFLIGHT.md"
             exit 1
           fi
+  upload:
+    needs: secrets
+    if: ${{ !inputs.check_only }}
+    runs-on: macos-26-intel
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
       - uses: actions/checkout@v4
       - name: Core tests
         run: swift test --package-path app/AtlasCore
