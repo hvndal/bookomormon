@@ -36,8 +36,10 @@ jobs:
             name=$1; shift
             xcrun simctl terminate "$device" $app 2>/dev/null || true
             xcrun simctl launch "$device" $app "$@"
-            sleep 14
+            sleep 30
             xcrun simctl io "$device" screenshot "shots/$name.png"
+            # Record whether the app was still running when the picture was taken.
+            if ! xcrun simctl spawn "$device" launchctl list | grep -q $app; then echo "::warning::$name: app was not running"; fi
           }
           shoot welcome
           shoot timeline -welcomed YES -unlockAll YES -shot plain
@@ -49,6 +51,7 @@ jobs:
           shoot gallery -welcomed YES -startTab gallery -shot plain
           shoot library -welcomed YES -startTab library -shot plain
           shoot night -welcomed YES -unlockAll YES -nightMode YES -shot plain
+          cp ~/Library/Logs/DiagnosticReports/Atlas* shots/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with:
           name: screenshots

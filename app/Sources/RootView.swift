@@ -53,7 +53,8 @@ struct WelcomeView: View {
                                            .init(color: Theme.background.opacity(0.94), location: 0.2),
                                            .init(color: Theme.background, location: 1)],
                                    startPoint: .top, endPoint: .bottom)
-                        .ignoresSafeArea()
+                        // Reach past the bottom edge so no painting shows under the text.
+                        .padding(.bottom, -120)
                 }
                 .arrives(shown, delay: 0.35)
                 .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
