@@ -6,6 +6,10 @@ struct Artwork: Identifiable, Hashable {
     let credit: String
 
     static let all: [Artwork] = [
+        .init(id: "dawn", title: "Morning in the wilderness", credit: "Made for this app with AI"),
+        .init(id: "voyage", title: "The great waters", credit: "Made for this app with AI"),
+        .init(id: "tree", title: "The tree and the rod", credit: "Made for this app with AI"),
+        .init(id: "plates", title: "The record", credit: "Made for this app with AI"),
         .init(id: "painting00", title: "View on the Catskill, Early Autumn", credit: "Thomas Cole, 1836–37"),
         .init(id: "painting01", title: "The Mountain Ford", credit: "Thomas Cole, 1846"),
         .init(id: "painting02", title: "Tivoli", credit: "Sanford Robinson Gifford, 1870"),
@@ -29,11 +33,11 @@ struct GalleryScreen: View {
         NavigationStack {
             ScrollView {
                 HStack(alignment: .top, spacing: 8) {
-                    column(offset: 0, heights: [230, 150, 190])
+                    column(offset: 0, heights: [260, 170, 200])
                     column(offset: 1, heights: [160, 240, 170])
                 }
                 .padding(12)
-                Text("Public-domain paintings, The Metropolitan Museum of Art Open Access.")
+                Text("Classic paintings are public domain, from The Metropolitan Museum of Art. Others were made for this app with AI.")
                     .font(.caption2).foregroundStyle(Theme.muted).padding(.bottom)
             }
             .background(Theme.background)
@@ -56,6 +60,7 @@ struct GalleryScreen: View {
                 }
                 .buttonStyle(CardPressStyle())
                 .accessibilityLabel("\(art.title), \(art.credit)")
+                .softScroll()
             }
         }
     }

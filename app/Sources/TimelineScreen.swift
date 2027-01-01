@@ -14,6 +14,7 @@ struct TimelineScreen: View {
     var body: some View {
         NavigationStack {
             ScrollView {
+                HeroPainting(name: "tree", height: 190)
                 LazyVStack(spacing: 0) {
                     Picker("Order", selection: $order.animation(reduceMotion ? nil : Motion.large)) {
                         Text("Book order").tag(TimelineOrder.book)
@@ -125,9 +126,11 @@ struct EventDetail: View {
 
     var body: some View {
         ScrollView {
+            HeroPainting(name: event.painting, height: 260)
             VStack(alignment: .leading, spacing: 16) {
                 Text(event.yearLabel).font(.caption.weight(.semibold)).foregroundStyle(Theme.copper)
                 Text(event.title).font(Theme.title(28)).foregroundStyle(Theme.heading)
+                Ornament(width: 160)
                 if let note = event.flashbackNote {
                     Label("Why the jump", systemImage: "arrow.uturn.backward").font(.headline)
                     Text(note).font(Theme.body)
@@ -147,5 +150,19 @@ struct EventDetail: View {
         }
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+extension TimelineEvent {
+    /// The painting shown at the top of each event.
+    var painting: String {
+        switch id {
+        case "lehi", "enos", "zeniff", "flee": "dawn"
+        case "ship", "jared": "voyage"
+        case "dream", "christ": "tree"
+        case "words", "moroni": "plates"
+        case "mosiah1", "benjamin", "samuel": "painting05"
+        default: "painting01"
+        }
     }
 }

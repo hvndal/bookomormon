@@ -6,7 +6,7 @@ enum CardShape: String, CaseIterable {
     var size: CGSize { self == .square ? CGSize(width: 360, height: 360) : CGSize(width: 360, height: 640) }
 }
 
-let cardPaintings = ["coast", "river", "valley", "sea", "painting01", "painting04", "painting07", "painting09"]
+let cardPaintings = ["dawn", "voyage", "tree", "plates", "coast", "river", "valley", "sea", "painting01", "painting04", "painting07", "painting09"]
 
 struct VerseCard: View {
     let verse: Verse
@@ -41,7 +41,7 @@ struct VerseCardScreen: View {
     let verse: Verse
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var painting = "river"
+    @State private var painting = "tree"
     @State private var shape = CardShape.square
     @State private var rendered: Image?
 

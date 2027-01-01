@@ -15,6 +15,9 @@ struct RootView: View {
             ReaderScreen()
                 .tabItem { Label("Read", systemImage: "book") }
                 .tag(AppTab.read)
+            LibraryScreen()
+                .tabItem { Label("Listen", systemImage: "music.note") }
+                .tag(AppTab.library)
             GalleryScreen()
                 .tabItem { Label("Gallery", systemImage: "photo.on.rectangle.angled") }
                 .tag(AppTab.gallery)
@@ -28,43 +31,35 @@ struct WelcomeView: View {
     @State private var shown = false
 
     var body: some View {
-        VStack(spacing: 16) {
-            HStack(spacing: 8) {
-                column([("painting03", 180), ("painting09", 230)]).offset(y: drift(-22))
-                column([("painting01", 250), ("painting06", 160)]).offset(y: drift(22))
-            }
-            // One slow drift as the page opens, then still.
-            .animation(.smooth(duration: 1.6), value: shown)
-            .padding(.horizontal, 8)
-            .frame(maxHeight: .infinity, alignment: .bottom)
-            .clipped()
-            Text(AppConfig.name).font(Theme.title(34)).foregroundStyle(Theme.heading)
+        VStack(spacing: 14) {
+            Spacer()
+            Text(AppConfig.name).font(Theme.title(40))
+            Ornament(width: 190)
             Text("See the story. Walk the land. Keep your place.")
                 .font(Theme.body).italic().multilineTextAlignment(.center)
             Button("Begin", action: begin).buttonStyle(GoldButtonStyle())
             Text("Independent study companion. Not affiliated with or endorsed by The Church of Jesus Christ of Latter-day Saints.")
-                .font(.caption2).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+                .font(.caption2).multilineTextAlignment(.center).opacity(0.85)
         }
+        .foregroundStyle(Theme.heading)
+        .arrives(shown, delay: 0.35)
         .padding(.horizontal, 24)
         .padding(.bottom, 12)
-        .foregroundStyle(Theme.text)
-        .background(Theme.background.ignoresSafeArea())
-        .onAppear { shown = true }
-    }
-
-    private func drift(_ distance: CGFloat) -> CGFloat {
-        shown || reduceMotion ? 0 : distance
-    }
-
-    private func column(_ items: [(String, CGFloat)]) -> some View {
-        VStack(spacing: 8) {
-            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
-                Painting(name: item.0)
-                    .frame(height: item.1)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .arrives(shown, delay: Double(index) * 0.18, travel: 28)
-            }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            // The painting settles slowly into place once, then stays still.
+            Painting(name: "dawn")
+                .scaleEffect(shown || reduceMotion ? 1 : 1.12)
+                .animation(.smooth(duration: 2.4), value: shown)
+                .overlay {
+                    LinearGradient(stops: [.init(color: .clear, location: 0.42),
+                                           .init(color: Theme.background.opacity(0.92), location: 0.68),
+                                           .init(color: Theme.background, location: 1)],
+                                   startPoint: .top, endPoint: .bottom)
+                }
+                .ignoresSafeArea()
         }
+        .onAppear { shown = true }
     }
 }
 

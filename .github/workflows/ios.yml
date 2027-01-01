@@ -47,6 +47,7 @@ jobs:
           shoot chapter -welcomed YES -startTab read -shot chapter
           shoot card -welcomed YES -startTab read -shot card
           shoot gallery -welcomed YES -startTab gallery -shot plain
+          shoot library -welcomed YES -startTab library -shot plain
           shoot night -welcomed YES -unlockAll YES -nightMode YES -shot plain
       - uses: actions/upload-artifact@v4
         with:

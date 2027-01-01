@@ -9,7 +9,7 @@ struct PaywallScreen: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Painting(name: "sea").frame(height: 220)
+                HeroPainting(name: "plates", height: 240)
                 Text("Unlock the whole record").font(Theme.title(26)).foregroundStyle(Theme.heading)
                 VStack(alignment: .leading, spacing: 10) {
                     Label("Timeline from Jarom to Moroni, plus Ether", systemImage: "checkmark.circle.fill")
@@ -161,7 +161,7 @@ struct SettingsScreen: View {
                     Link("Open Gospel Library", destination: URL(string: "https://www.churchofjesuschrist.org/study/scriptures/bofm?lang=eng")!)
                     Text("\(AppConfig.name) is an independent study companion. It is not affiliated with, sponsored by or endorsed by The Church of Jesus Christ of Latter-day Saints.")
                         .font(.footnote).foregroundStyle(Theme.muted)
-                    Text("Paintings: public domain, The Metropolitan Museum of Art Open Access.")
+                    Text("Classic paintings: public domain, The Metropolitan Museum of Art. Other art was made for this app with AI.")
                         .font(.footnote).foregroundStyle(Theme.muted)
                 }
             }

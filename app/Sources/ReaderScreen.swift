@@ -11,6 +11,9 @@ struct ReaderScreen: View {
         NavigationStack(path: $model.readPath) {
             List {
                 if query.isEmpty {
+                    Painting(name: "desk")
+                        .frame(height: 150)
+                        .listRowInsets(EdgeInsets())
                     ForEach(model.scripture.books, id: \.self) { book in
                         DisclosureGroup {
                             ForEach(model.scripture.chapters(in: book), id: \.self) { chapter in
@@ -61,6 +64,10 @@ struct ChapterView: View {
                     Text("Preview text. The edition has not been checked yet.")
                         .font(.caption).foregroundStyle(Theme.copper)
                 }
+                Text("\(ref.book) \(ref.chapter)")
+                    .font(Theme.title(28)).foregroundStyle(Theme.heading)
+                    .frame(maxWidth: .infinity)
+                Ornament(width: 170).padding(.bottom, 4)
                 ForEach(model.scripture.verses(book: ref.book, chapter: ref.chapter)) { verse in
                     Text("\(verse.verse)  \(verse.text)")
                         .font(.system(size: textSize, design: .serif))

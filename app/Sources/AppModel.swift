@@ -2,7 +2,7 @@ import AtlasCore
 import Observation
 import SwiftUI
 
-enum AppTab: Hashable { case journey, atlas, read, gallery }
+enum AppTab: Hashable { case journey, atlas, read, library, gallery }
 
 struct ChapterRef: Hashable {
     let book: String
@@ -49,6 +49,7 @@ final class AppModel {
         case "atlas": tab = .atlas
         case "read": tab = .read
         case "gallery": tab = .gallery
+        case "library": tab = .library
         default: break
         }
         if Shot.name == "chapter" { readPath = [ChapterRef(book: "1 Nephi", chapter: 1)] }
