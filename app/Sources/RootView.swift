@@ -31,32 +31,40 @@ struct WelcomeView: View {
     @State private var shown = false
 
     var body: some View {
-        VStack(spacing: 14) {
-            Spacer()
-            Text(AppConfig.name).font(Theme.title(40))
-            Ornament(width: 190)
-            Text("See the story. Walk the land. Keep your place.")
-                .font(Theme.body).italic().multilineTextAlignment(.center)
-            Button("Begin", action: begin).buttonStyle(GoldButtonStyle())
-            Text("Independent study companion. Not affiliated with or endorsed by The Church of Jesus Christ of Latter-day Saints.")
-                .font(.caption2).multilineTextAlignment(.center).opacity(0.85)
+        // Scrolls only when large text needs more room than the screen has.
+        GeometryReader { geo in
+            ScrollView {
+                VStack(spacing: 14) {
+                    Text(AppConfig.name).font(Theme.title(40)).multilineTextAlignment(.center)
+                    Ornament(width: 190)
+                    Text("See the story. Walk the land. Keep your place.")
+                        .font(Theme.body).italic().multilineTextAlignment(.center)
+                    Button("Begin", action: begin).buttonStyle(GoldButtonStyle())
+                    Text("Independent study companion. Not affiliated with or endorsed by The Church of Jesus Christ of Latter-day Saints.")
+                        .font(.caption2).multilineTextAlignment(.center).opacity(0.85)
+                }
+                .foregroundStyle(Theme.heading)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 12)
+                .padding(.top, 56)
+                // The soft backing follows the text, so it stays readable at any size.
+                .background {
+                    LinearGradient(stops: [.init(color: .clear, location: 0),
+                                           .init(color: Theme.background.opacity(0.94), location: 0.2),
+                                           .init(color: Theme.background, location: 1)],
+                                   startPoint: .top, endPoint: .bottom)
+                        .ignoresSafeArea()
+                }
+                .arrives(shown, delay: 0.35)
+                .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .foregroundStyle(Theme.heading)
-        .arrives(shown, delay: 0.35)
-        .padding(.horizontal, 24)
-        .padding(.bottom, 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             // The painting settles slowly into place once, then stays still.
             Painting(name: "dawn")
                 .scaleEffect(shown || reduceMotion ? 1 : 1.12)
                 .animation(.smooth(duration: 2.4), value: shown)
-                .overlay {
-                    LinearGradient(stops: [.init(color: .clear, location: 0.42),
-                                           .init(color: Theme.background.opacity(0.92), location: 0.68),
-                                           .init(color: Theme.background, location: 1)],
-                                   startPoint: .top, endPoint: .bottom)
-                }
                 .ignoresSafeArea()
         }
         .onAppear { shown = true }

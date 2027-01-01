@@ -40,6 +40,7 @@ struct OfficialSource: Identifiable, Hashable {
 
 struct LibraryScreen: View {
     @State private var open: OfficialSource?
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationStack {
@@ -64,7 +65,10 @@ struct LibraryScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).font(Theme.title(22)).foregroundStyle(Theme.heading)
             ForEach(sources) { source in
-                Button { open = source } label: { row(source) }
+                Button {
+                    // App Store links go to the App Store itself, not the in-app browser.
+                    if source.url.host == "apps.apple.com" { openURL(source.url) } else { open = source }
+                } label: { row(source) }
                     .buttonStyle(CardPressStyle())
                     .softScroll()
             }

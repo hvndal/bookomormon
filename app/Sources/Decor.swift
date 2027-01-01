@@ -25,12 +25,14 @@ struct HeroPainting: View {
     var body: some View {
         Painting(name: name)
             .frame(height: height)
-            .visualEffect { content, proxy in
+            .visualEffect { [reduceMotion, height] content, proxy in
                 let y = reduceMotion ? 0 : proxy.frame(in: .scrollView).minY
                 return content
                     .scaleEffect(y > 0 ? 1 + y / height : 1, anchor: .bottom)
                     .offset(y: y < 0 ? -y * 0.35 : 0)
             }
+            // Clip the bottom only, so a pull can still stretch the painting upward.
+            .mask { Rectangle().padding(.top, -1000) }
             .overlay(alignment: .bottom) {
                 LinearGradient(colors: [.clear, Theme.background], startPoint: .top, endPoint: .bottom)
                     .frame(height: height * 0.4)
