@@ -24,6 +24,7 @@ targets:
       - Sources
       - Shared
       - Resources/Assets.xcassets
+      - Resources/Localization
     preBuildScripts:
       - name: Copy text
         basedOnDependencyAnalysis: false
@@ -42,6 +43,12 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
+        # Lets narration keep playing with the screen locked.
+        UIBackgroundModes: [audio]
+        # Lets the store's custom product pages open a particular screen.
+        CFBundleURLTypes:
+          - CFBundleURLName: $(APP_BUNDLE_ID)
+            CFBundleURLSchemes: [nephiteatlas]
         NSPhotoLibraryAddUsageDescription: Saves the painting or verse card you choose to your photos.
         # Fill these in before release; the matching buttons stay hidden while empty.
         SupportEmail: ""
@@ -57,6 +64,7 @@ targets:
     sources:
       - Widget
       - Shared
+      - Resources/Localization
     dependencies:
       - package: AtlasCore
     info:

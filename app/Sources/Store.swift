@@ -17,6 +17,7 @@ final class Store {
     var isSupporter: Bool { owned.contains(ProductID.ward) || owned.contains(ProductID.stake) }
 
     private var updates: Task<Void, Never>?
+    private var promotions: Task<Void, Never>?
 
     func start() async {
         if updates == nil {
@@ -24,8 +25,19 @@ final class Store {
                 for await result in Transaction.updates { await self?.handle(result) }
             }
         }
+        listenForStorePromotions()
         await refreshOwned()
         await loadProducts()
+    }
+
+    /// A purchase tapped on the App Store page itself arrives here and continues in the app.
+    private func listenForStorePromotions() {
+        guard promotions == nil else { return }
+        promotions = Task { [weak self] in
+            for await intent in PurchaseIntent.intents {
+                await self?.buy(intent.product.id)
+            }
+        }
     }
 
     func loadProducts() async {
@@ -37,7 +49,16 @@ final class Store {
         }
     }
 
-    func price(_ id: String) -> String? { products[id]?.displayPrice }
+    func price(_ id: String) -> String? {
+        #if DEBUG
+        // The simulator has no store, so review screenshots show the prices set in App Store Connect.
+        if Shot.name == "paywall" || Shot.name == "tipjar" {
+            return [ProductID.unlock: "$4.99", ProductID.casserole: "$4.99",
+                    ProductID.ward: "$99.99", ProductID.stake: "$499.99"][id]
+        }
+        #endif
+        return products[id]?.displayPrice
+    }
 
     func buy(_ id: String, quantity: Int = 1) async {
         guard purchasing == nil else { return }
@@ -45,7 +66,7 @@ final class Store {
         defer { purchasing = nil }
         if products[id] == nil { await loadProducts() }
         guard let product = products[id] else {
-            message = "This item is not available right now."
+            message = String(localized: "This item is not available right now.")
             return
         }
         do {
@@ -53,20 +74,20 @@ final class Store {
             switch try await product.purchase(options: options) {
             case .success(let result):
                 guard case .verified = result else {
-                    message = "The App Store could not confirm the purchase."
+                    message = String(localized: "The App Store could not confirm the purchase.")
                     break
                 }
                 await handle(result)
                 successCount += 1
             case .pending:
-                message = "Your purchase is waiting for approval."
+                message = String(localized: "Your purchase is waiting for approval.")
             case .userCancelled:
                 break
             @unknown default:
                 break
             }
         } catch {
-            message = "The purchase did not go through."
+            message = String(localized: "The purchase did not go through.")
         }
     }
 
@@ -74,9 +95,9 @@ final class Store {
         do {
             try await AppStore.sync()
             await refreshOwned()
-            message = unlocked ? "Purchases restored." : "No earlier purchase was found."
+            message = unlocked ? String(localized: "Purchases restored.") : String(localized: "No earlier purchase was found.")
         } catch {
-            message = "Restore did not finish."
+            message = String(localized: "Restore did not finish.")
         }
     }
 
@@ -86,7 +107,7 @@ final class Store {
         await refreshOwned()
     }
 
-    private func refreshOwned() async {
+    func refreshOwned() async {
         var current: Set<String> = []
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result, transaction.revocationDate == nil {

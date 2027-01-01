@@ -4,24 +4,38 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        #if DEBUG
+        if Showcase.isNeeded { Showcase() } else { tabs }
+        #else
+        tabs
+        #endif
+    }
+
+    @ViewBuilder private var tabs: some View {
         @Bindable var model = model
         TabView(selection: $model.tab) {
             TimelineScreen()
+                .miniPlayer()
                 .tabItem { Label("Journey", systemImage: "point.topleft.down.to.point.bottomright.curvepath") }
                 .tag(AppTab.journey)
             AtlasScreen()
+                .miniPlayer()
                 .tabItem { Label("Atlas", systemImage: "map") }
                 .tag(AppTab.atlas)
             ReaderScreen()
+                .miniPlayer()
                 .tabItem { Label("Read", systemImage: "book") }
                 .tag(AppTab.read)
             LibraryScreen()
+                .miniPlayer()
                 .tabItem { Label("Listen", systemImage: "music.note") }
                 .tag(AppTab.library)
             GalleryScreen()
+                .miniPlayer()
                 .tabItem { Label("Gallery", systemImage: "photo.on.rectangle.angled") }
                 .tag(AppTab.gallery)
         }
+        .sheet(isPresented: $model.wantsPaywall) { PaywallScreen() }
     }
 }
 

@@ -27,11 +27,16 @@ struct VerseCard: View {
             }
             .foregroundStyle(.white)
             .padding(32)
-            VStack {
+            .padding(.bottom, 24)
+            VStack(spacing: 3) {
                 Spacer()
-                Text(AppConfig.name.uppercased()).font(.system(size: 10, design: .serif))
-                    .foregroundStyle(.white.opacity(0.85)).padding(.bottom, 14)
+                Image("ornament").renderingMode(.template).resizable().scaledToFit()
+                    .frame(width: 96)
+                Text(AppConfig.name.uppercased())
+                    .font(.system(size: 11, weight: .semibold, design: .serif)).tracking(3)
             }
+            .foregroundStyle(.white.opacity(0.9))
+            .padding(.bottom, 14)
         }
         .frame(width: shape.size.width, height: shape.size.height)
     }
@@ -42,7 +47,7 @@ struct VerseCardScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var painting = "tree"
-    @State private var shape = CardShape.square
+    @State private var shape = Shot.name == "story" ? CardShape.story : .square
     @State private var rendered: Image?
 
     var body: some View {
@@ -73,7 +78,7 @@ struct VerseCardScreen: View {
                     }
                 }
                 Picker("Shape", selection: $shape.animation(reduceMotion ? nil : Motion.medium)) {
-                    ForEach(CardShape.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    ForEach(CardShape.allCases, id: \.self) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 if let rendered {

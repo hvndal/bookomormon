@@ -6,17 +6,19 @@ struct TimelineScreen: View {
     @Environment(Store.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
-    @State private var order: TimelineOrder = Shot.name == "chronological" ? .happened : .book
     @Namespace private var zoom
     @State private var showSettings = false
     @State private var showPaywall = false
 
+    private var order: TimelineOrder { model.timelineOrder }
+
     var body: some View {
-        NavigationStack {
+        @Bindable var model = model
+        NavigationStack(path: $model.timelinePath) {
             ScrollView {
                 HeroPainting(name: "tree", height: 190)
                 LazyVStack(spacing: 0) {
-                    Picker("Order", selection: $order.animation(reduceMotion ? nil : Motion.large)) {
+                    Picker("Order", selection: $model.timelineOrder.animation(reduceMotion ? nil : Motion.large)) {
                         Text("Book order").tag(TimelineOrder.book)
                         Text("As it happened").tag(TimelineOrder.happened)
                     }
@@ -89,13 +91,13 @@ struct TimelineScreen: View {
         let isFlashback = order == .book && event.flashbackNote != nil
         return VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(isFlashback ? "\(event.yearLabel)   ↺ FLASHBACK" : event.yearLabel)
+                Text(isFlashback ? "\(event.localYear)   ↺ \(String(localized: "FLASHBACK"))" : event.localYear)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(isFlashback ? Theme.copper : Theme.gold)
                 Spacer()
                 if locked { Image(systemName: "lock").foregroundStyle(Theme.muted) }
             }
-            Text(event.title).font(.system(.headline, design: .serif)).foregroundStyle(Theme.text)
+            Text(LocalizedStringKey(event.title)).font(.system(.headline, design: .serif)).foregroundStyle(Theme.text)
             Text(event.chapterLabel).font(.caption).foregroundStyle(Theme.muted)
         }
         .cardStyle()
@@ -128,16 +130,16 @@ struct EventDetail: View {
         ScrollView {
             HeroPainting(name: event.painting, height: 260)
             VStack(alignment: .leading, spacing: 16) {
-                Text(event.yearLabel).font(.caption.weight(.semibold)).foregroundStyle(Theme.copper)
-                Text(event.title).font(Theme.title(28)).foregroundStyle(Theme.heading)
+                Text(event.localYear).font(.caption.weight(.semibold)).foregroundStyle(Theme.copper)
+                Text(LocalizedStringKey(event.title)).font(Theme.title(28)).foregroundStyle(Theme.heading)
                 Ornament(width: 160)
                 if let note = event.flashbackNote {
                     Label("Why the jump", systemImage: "arrow.uturn.backward").font(.headline)
-                    Text(note).font(Theme.body)
+                    Text(LocalizedStringKey(note)).font(Theme.body)
                 }
                 if let id = event.placeID, let place = Place.all.first(where: { $0.id == id }) {
                     Button { model.showPlace(id) } label: {
-                        Label("\(place.name): see on the atlas", systemImage: "map").cardStyle()
+                        Label("\(localized(place.name)): see on the atlas", systemImage: "map").cardStyle()
                     }
                 }
                 Button("Read \(event.chapterLabel)") {
@@ -165,4 +167,14 @@ extension TimelineEvent {
         default: "painting01"
         }
     }
+}
+
+/// Looks up text that lives in the data, such as a place name, in the app's language.
+func localized(_ text: String) -> String {
+    String(localized: String.LocalizationValue(text))
+}
+
+extension TimelineEvent {
+    // The year goes in as text, so it is never grouped as "2,200".
+    var localYear: String { year < 0 ? String(localized: "c. \(String(-year)) BC") : String(localized: "c. AD \(String(year))") }
 }

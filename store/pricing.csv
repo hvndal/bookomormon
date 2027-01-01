@@ -1,0 +1,176 @@
+tier,country_or_region,code,world_bank_income_group,unlock_usd,casserole_usd
+1,Anguilla,AIA,High income,4.99,4.99
+1,Antigua and Barbuda,ATG,High income,4.99,4.99
+1,Australia,AUS,High income,4.99,4.99
+1,Austria,AUT,High income,4.99,4.99
+1,Bahamas,BHS,High income,4.99,4.99
+1,Bahrain,BHR,High income,4.99,4.99
+1,Barbados,BRB,High income,4.99,4.99
+1,Belgium,BEL,High income,4.99,4.99
+1,Bermuda,BMU,High income,4.99,4.99
+1,British Virgin Islands,VGB,High income,4.99,4.99
+1,Brunei,BRN,High income,4.99,4.99
+1,Bulgaria,BGR,High income,4.99,4.99
+1,Canada,CAN,High income,4.99,4.99
+1,Cayman Islands,CYM,High income,4.99,4.99
+1,Chile,CHL,High income,4.99,4.99
+1,Costa Rica,CRI,High income,4.99,4.99
+1,Croatia,HRV,High income,4.99,4.99
+1,Cyprus,CYP,High income,4.99,4.99
+1,Czechia,CZE,High income,4.99,4.99
+1,Denmark,DNK,High income,4.99,4.99
+1,Estonia,EST,High income,4.99,4.99
+1,Finland,FIN,High income,4.99,4.99
+1,France,FRA,High income,4.99,4.99
+1,Germany,DEU,High income,4.99,4.99
+1,Greece,GRC,High income,4.99,4.99
+1,Guyana,GUY,High income,4.99,4.99
+1,Hong Kong,HKG,High income,4.99,4.99
+1,Hungary,HUN,High income,4.99,4.99
+1,Iceland,ISL,High income,4.99,4.99
+1,Ireland,IRL,High income,4.99,4.99
+1,Israel,ISR,High income,4.99,4.99
+1,Italy,ITA,High income,4.99,4.99
+1,Japan,JPN,High income,4.99,4.99
+1,Kuwait,KWT,High income,4.99,4.99
+1,Latvia,LVA,High income,4.99,4.99
+1,Lithuania,LTU,High income,4.99,4.99
+1,Luxembourg,LUX,High income,4.99,4.99
+1,Macau,MAC,High income,4.99,4.99
+1,Malta,MLT,High income,4.99,4.99
+1,Nauru,NRU,High income,4.99,4.99
+1,Netherlands,NLD,High income,4.99,4.99
+1,New Zealand,NZL,High income,4.99,4.99
+1,Norway,NOR,High income,4.99,4.99
+1,Oman,OMN,High income,4.99,4.99
+1,Palau,PLW,High income,4.99,4.99
+1,Panama,PAN,High income,4.99,4.99
+1,Poland,POL,High income,4.99,4.99
+1,Portugal,PRT,High income,4.99,4.99
+1,Qatar,QAT,High income,4.99,4.99
+1,Republic of Korea,KOR,High income,4.99,4.99
+1,Romania,ROU,High income,4.99,4.99
+1,Russia,RUS,High income,4.99,4.99
+1,Saudi Arabia,SAU,High income,4.99,4.99
+1,Seychelles,SYC,High income,4.99,4.99
+1,Singapore,SGP,High income,4.99,4.99
+1,Slovakia,SVK,High income,4.99,4.99
+1,Slovenia,SVN,High income,4.99,4.99
+1,Spain,ESP,High income,4.99,4.99
+1,St. Kitts and Nevis,KNA,High income,4.99,4.99
+1,Sweden,SWE,High income,4.99,4.99
+1,Switzerland,CHE,High income,4.99,4.99
+1,Taiwan,TWN,High income,4.99,4.99
+1,Trinidad and Tobago,TTO,High income,4.99,4.99
+1,Turks and Caicos Islands,TCA,High income,4.99,4.99
+1,United Arab Emirates,ARE,High income,4.99,4.99
+1,United Kingdom,GBR,High income,4.99,4.99
+1,United States,USA,High income,4.99,4.99
+1,Uruguay,URY,High income,4.99,4.99
+2,Albania,ALB,Upper middle income,2.49,2.49
+2,Algeria,DZA,Upper middle income,2.49,2.49
+2,Argentina,ARG,Upper middle income,2.49,2.49
+2,Armenia,ARM,Upper middle income,2.49,2.49
+2,Azerbaijan,AZE,Upper middle income,2.49,2.49
+2,Belarus,BLR,Upper middle income,2.49,2.49
+2,Belize,BLZ,Upper middle income,2.49,2.49
+2,Bosnia and Herzegovina,BIH,Upper middle income,2.49,2.49
+2,Botswana,BWA,Upper middle income,2.49,2.49
+2,Brazil,BRA,Upper middle income,2.49,2.49
+2,Cape Verde,CPV,Upper middle income,2.49,2.49
+2,China mainland,CHN,Upper middle income,2.49,2.49
+2,Colombia,COL,Upper middle income,2.49,2.49
+2,Dominica,DMA,Upper middle income,2.49,2.49
+2,Dominican Republic,DOM,Upper middle income,2.49,2.49
+2,Ecuador,ECU,Upper middle income,2.49,2.49
+2,El Salvador,SLV,Upper middle income,2.49,2.49
+2,Fiji,FJI,Upper middle income,2.49,2.49
+2,Gabon,GAB,Upper middle income,2.49,2.49
+2,Georgia,GEO,Upper middle income,2.49,2.49
+2,Grenada,GRD,Upper middle income,2.49,2.49
+2,Guatemala,GTM,Upper middle income,2.49,2.49
+2,Indonesia,IDN,Upper middle income,2.49,2.49
+2,Iraq,IRQ,Upper middle income,2.49,2.49
+2,Jamaica,JAM,Upper middle income,2.49,2.49
+2,Jordan,JOR,Upper middle income,2.49,2.49
+2,Kazakhstan,KAZ,Upper middle income,2.49,2.49
+2,Kosovo,XKS,Upper middle income,2.49,2.49
+2,Libya,LBY,Upper middle income,2.49,2.49
+2,Malaysia,MYS,Upper middle income,2.49,2.49
+2,Maldives,MDV,Upper middle income,2.49,2.49
+2,Mauritius,MUS,Upper middle income,2.49,2.49
+2,Mexico,MEX,Upper middle income,2.49,2.49
+2,Micronesia,FSM,Upper middle income,2.49,2.49
+2,Moldova,MDA,Upper middle income,2.49,2.49
+2,Mongolia,MNG,Upper middle income,2.49,2.49
+2,Montenegro,MNE,Upper middle income,2.49,2.49
+2,Montserrat,MSR,Upper middle income,2.49,2.49
+2,North Macedonia,MKD,Upper middle income,2.49,2.49
+2,Paraguay,PRY,Upper middle income,2.49,2.49
+2,Peru,PER,Upper middle income,2.49,2.49
+2,Philippines,PHL,Upper middle income,2.49,2.49
+2,Serbia,SRB,Upper middle income,2.49,2.49
+2,South Africa,ZAF,Upper middle income,2.49,2.49
+2,Sri Lanka,LKA,Upper middle income,2.49,2.49
+2,St. Lucia,LCA,Upper middle income,2.49,2.49
+2,St. Vincent and the Grenadines,VCT,Upper middle income,2.49,2.49
+2,Suriname,SUR,Upper middle income,2.49,2.49
+2,Thailand,THA,Upper middle income,2.49,2.49
+2,Tonga,TON,Upper middle income,2.49,2.49
+2,Turkmenistan,TKM,Upper middle income,2.49,2.49
+2,Türkiye,TUR,Upper middle income,2.49,2.49
+2,Ukraine,UKR,Upper middle income,2.49,2.49
+2,Vietnam,VNM,Upper middle income,2.49,2.49
+3,Afghanistan,AFG,Low income,1.49,1.49
+3,Angola,AGO,Lower middle income,1.49,1.49
+3,Benin,BEN,Lower middle income,1.49,1.49
+3,Bhutan,BTN,Lower middle income,1.49,1.49
+3,Bolivia,BOL,Lower middle income,1.49,1.49
+3,Burkina Faso,BFA,Low income,1.49,1.49
+3,Cambodia,KHM,Lower middle income,1.49,1.49
+3,Cameroon,CMR,Lower middle income,1.49,1.49
+3,Chad,TCD,Low income,1.49,1.49
+3,"Congo, Democratic Republic of the",COD,Low income,1.49,1.49
+3,"Congo, Republic of the",COG,Lower middle income,1.49,1.49
+3,Cote d’Ivoire,CIV,Lower middle income,1.49,1.49
+3,Egypt,EGY,Lower middle income,1.49,1.49
+3,Eswatini,SWZ,Lower middle income,1.49,1.49
+3,Gambia,GMB,Low income,1.49,1.49
+3,Ghana,GHA,Lower middle income,1.49,1.49
+3,Guinea-Bissau,GNB,Low income,1.49,1.49
+3,Honduras,HND,Lower middle income,1.49,1.49
+3,India,IND,Lower middle income,1.49,1.49
+3,Kenya,KEN,Lower middle income,1.49,1.49
+3,Kyrgyzstan,KGZ,Lower middle income,1.49,1.49
+3,Laos,LAO,Lower middle income,1.49,1.49
+3,Lebanon,LBN,Lower middle income,1.49,1.49
+3,Liberia,LBR,Low income,1.49,1.49
+3,Madagascar,MDG,Low income,1.49,1.49
+3,Malawi,MWI,Low income,1.49,1.49
+3,Mali,MLI,Low income,1.49,1.49
+3,Mauritania,MRT,Lower middle income,1.49,1.49
+3,Morocco,MAR,Lower middle income,1.49,1.49
+3,Mozambique,MOZ,Low income,1.49,1.49
+3,Myanmar,MMR,Lower middle income,1.49,1.49
+3,Namibia,NAM,Lower middle income,1.49,1.49
+3,Nepal,NPL,Lower middle income,1.49,1.49
+3,Nicaragua,NIC,Lower middle income,1.49,1.49
+3,Niger,NER,Low income,1.49,1.49
+3,Nigeria,NGA,Lower middle income,1.49,1.49
+3,Pakistan,PAK,Lower middle income,1.49,1.49
+3,Papua New Guinea,PNG,Lower middle income,1.49,1.49
+3,Rwanda,RWA,Low income,1.49,1.49
+3,Sao Tome and Principe,STP,Lower middle income,1.49,1.49
+3,Senegal,SEN,Lower middle income,1.49,1.49
+3,Sierra Leone,SLE,Low income,1.49,1.49
+3,Solomon Islands,SLB,Lower middle income,1.49,1.49
+3,Tajikistan,TJK,Lower middle income,1.49,1.49
+3,Tanzania,TZA,Lower middle income,1.49,1.49
+3,Tunisia,TUN,Lower middle income,1.49,1.49
+3,Uganda,UGA,Low income,1.49,1.49
+3,Uzbekistan,UZB,Lower middle income,1.49,1.49
+3,Vanuatu,VUT,Lower middle income,1.49,1.49
+3,Venezuela,VEN,Lower middle income,1.49,1.49
+3,Yemen,YEM,Low income,1.49,1.49
+3,Zambia,ZMB,Lower middle income,1.49,1.49
+3,Zimbabwe,ZWE,Lower middle income,1.49,1.49

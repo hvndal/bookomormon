@@ -2,10 +2,16 @@ name: iOS build and screenshots
 # Run by hand from the Actions tab, so pushes don't use up Mac build minutes.
 on:
   workflow_dispatch:
+    inputs:
+      shots_run:
+        description: Only re-render the store pictures, from the screenshots of this earlier run number
+        required: false
 permissions:
   contents: read
+  actions: read
 jobs:
   build:
+    if: ${{ !inputs.shots_run }}
     runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
@@ -21,38 +27,136 @@ jobs:
           set -o pipefail
           xcodebuild -project app/Atlas.xcodeproj -scheme Atlas -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build | tee build.log | tail -40
-          grep -E "error:|warning: .*(Sources|Shared|Widget)/" build.log | head -40 || true
+          grep -E "error:|warning: .*(Sources|Shared|Widget)/" build.log | head -60 || true
+          built=dd/Build/Products/Debug-iphonesimulator/Atlas.app
+          # Every translation must have made it into the app.
+          for dir in app/Resources/Localization/*.lproj; do
+            test -s "$built/$(basename "$dir")/Localizable.strings" || { echo "::error::missing $(basename "$dir")"; exit 1; }
+          done
+          ditto -c -k --keepParent "$built" Atlas.app.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: Atlas.app.zip
+  screenshots:
+    needs: build
+    if: ${{ !inputs.shots_run }}
+    runs-on: macos-26-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { shard: 1, langs: "en es pt-BR pt-PT fr de" }
+          - { shard: 2, langs: "it nl sv da nb fi pl" }
+          - { shard: 3, langs: "cs sk sl hr hu ro el" }
+          - { shard: 4, langs: "ru uk tr ar hi id ms" }
+          - { shard: 5, langs: "th vi ja ko zh-Hant zh-Hans" }
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
       - name: Screenshots on a large iPhone
+        env:
+          LANGS: ${{ matrix.langs }}
         run: |
           app=com.hvndal.scriptureatlas
+          ditto -x -k Atlas.app.zip .
           device=$(xcrun simctl list devices available | grep -m1 -E "iPhone [0-9]+ Pro Max" | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
           test -n "$device"
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
           xcrun simctl status_bar "$device" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
-          xcrun simctl install "$device" dd/Build/Products/Debug-iphonesimulator/Atlas.app
-          mkdir shots
+          xcrun simctl install "$device" Atlas.app
+          : > problems
+          size() { stat -f%z "$1" 2>/dev/null || echo 0; }
           shoot() {
             name=$1; shift
+            file="shots/$lang/$name.png"
             xcrun simctl terminate "$device" $app 2>/dev/null || true
-            xcrun simctl launch "$device" $app "$@"
-            sleep 30
-            xcrun simctl io "$device" screenshot "shots/$name.png"
-            # Record whether the app was still running when the picture was taken.
-            if ! xcrun simctl spawn "$device" launchctl list | grep -q $app; then echo "::warning::$name: app was not running"; fi
+            xcrun simctl launch "$device" $app -AppleLanguages "($lang)" -AppleLocale "$region" "$@" >/dev/null || true
+            sleep 12
+            # A slow simulator can still be showing a blank window, which saves as a very small file.
+            for try in 1 2 3 4 5 6 7 8; do
+              xcrun simctl io "$device" screenshot "$file" >/dev/null || true
+              [ "$(size "$file")" -gt 100000 ] && break
+              sleep 6
+            done
+            [ "$(size "$file")" -gt 100000 ] || echo "$lang/$name is blank" >> problems
+            # A crash leaves the home screen behind, which would pass as a picture.
+            # The bracket keeps the widget's own process from counting as the app.
+            xcrun simctl spawn "$device" launchctl list | grep -q "UIKitApplication:$app\[" || echo "$lang/$name: app was not running" >> problems
           }
-          shoot welcome
-          shoot timeline -welcomed YES -unlockAll YES -shot plain
-          shoot chronological -welcomed YES -unlockAll YES -shot chronological
-          shoot atlas -welcomed YES -unlockAll YES -startTab atlas -shot plain
-          shoot place -welcomed YES -unlockAll YES -startTab atlas -shot place
-          shoot chapter -welcomed YES -startTab read -shot chapter
-          shoot card -welcomed YES -startTab read -shot card
-          shoot gallery -welcomed YES -startTab gallery -shot plain
-          shoot library -welcomed YES -startTab library -shot plain
-          shoot night -welcomed YES -unlockAll YES -nightMode YES -shot plain
+          for lang in $LANGS; do
+            mkdir -p shots/$lang
+            case $lang in
+              en) region=en_US;; es) region=es_ES;; pt-BR) region=pt_BR;; pt-PT) region=pt_PT;; fr) region=fr_FR;;
+              de) region=de_DE;; it) region=it_IT;; nl) region=nl_NL;; sv) region=sv_SE;; da) region=da_DK;;
+              nb) region=nb_NO;; fi) region=fi_FI;; pl) region=pl_PL;; cs) region=cs_CZ;; sk) region=sk_SK;;
+              sl) region=sl_SI;; hr) region=hr_HR;; hu) region=hu_HU;; ro) region=ro_RO;; el) region=el_GR;;
+              ru) region=ru_RU;; uk) region=uk_UA;; tr) region=tr_TR;; ar) region=ar_SA;; hi) region=hi_IN;;
+              id) region=id_ID;; ms) region=ms_MY;; th) region=th_TH;; vi) region=vi_VN;; ja) region=ja_JP;;
+              ko) region=ko_KR;; zh-Hant) region=zh_TW;; zh-Hans) region=zh_CN;;
+            esac
+            # The timeline keeps its locks, so the pictures show what the unlock covers.
+            shoot timeline -welcomed YES -shot plain
+            shoot chronological -welcomed YES -shot chronological
+            shoot night -welcomed YES -nightMode YES -shot plain
+            shoot atlas -welcomed YES -unlockAll YES -startTab atlas -shot plain
+            shoot place -welcomed YES -unlockAll YES -startTab atlas -shot place
+            shoot chapter -welcomed YES -startTab read -shot chapter
+            shoot player -welcomed YES -startTab library -shot player
+            shoot search -welcomed YES -startTab read -shot search
+            shoot card -welcomed YES -startTab read -shot card
+            shoot story -welcomed YES -startTab read -shot story
+            shoot gallery -welcomed YES -startTab gallery -shot plain
+            shoot library -welcomed YES -startTab library -shot plain
+            shoot widget -welcomed YES -shot widget
+            for event in dream ship liberty benjamin; do
+              shoot event-$event -welcomed YES -unlockAll YES -shot event-$event
+            done
+            if [ $lang = en ]; then
+              shoot welcome
+              shoot paywall -welcomed YES -shot paywall
+              shoot tipjar -welcomed YES -shot tipjar
+            fi
+          done
           cp ~/Library/Logs/DiagnosticReports/Atlas* shots/ 2>/dev/null || true
+          if [ -s problems ]; then sed 's/^/::error::/' problems; exit 1; fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: screenshots
+          name: shots-${{ matrix.shard }}
           path: shots
+  store-assets:
+    needs: screenshots
+    if: ${{ !cancelled() && (inputs.shots_run || needs.screenshots.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shots-*
+          path: shots
+          merge-multiple: true
+          run-id: ${{ inputs.shots_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Fonts and browser
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-core fonts-noto-cjk > /dev/null
+          mkdir -p fonts && cd fonts
+          for p in cinzel eb-garamond; do
+            npm pack --silent "@fontsource/$p" > /dev/null
+            file=$(ls fontsource-$p-*.tgz)
+            mkdir -p "${file%.tgz}" && tar -xzf "$file" -C "${file%.tgz}"
+          done
+          cd ..
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Render the store pictures and listing files
+        run: node store/render.js shots fonts store-assets
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-assets
+          path: store-assets

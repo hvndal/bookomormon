@@ -1,10 +1,11 @@
 import AtlasCore
+import StoreKit
 import SwiftUI
 import UIKit
 
 struct ReaderScreen: View {
     @Environment(AppModel.self) private var model
-    @State private var query = ""
+    private var query: String { model.searchQuery }
 
     var body: some View {
         @Bindable var model = model
@@ -35,6 +36,9 @@ struct ReaderScreen: View {
                                 Text(verse.reference).font(.caption.weight(.semibold)).foregroundStyle(Theme.gold)
                                 Text(verse.text).font(.system(.body, design: .serif)).lineLimit(4)
                             }
+                            // The scripture text is English, so it reads left to right everywhere.
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .environment(\.layoutDirection, .leftToRight)
                         }
                     }
                 }
@@ -42,7 +46,7 @@ struct ReaderScreen: View {
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Read")
-            .searchable(text: $query, prompt: "Search every verse")
+            .searchable(text: $model.searchQuery, isPresented: $model.searching, prompt: "Search every verse")
             .navigationDestination(for: ChapterRef.self) { ChapterView(ref: $0) }
         }
     }
@@ -51,7 +55,11 @@ struct ReaderScreen: View {
 struct ChapterView: View {
     let ref: ChapterRef
     @Environment(AppModel.self) private var model
+    @Environment(NarrationPlayer.self) private var narration
+    @Environment(\.requestReview) private var requestReview
     @AppStorage("textSize") private var textSize = 20.0
+    @AppStorage("askedForReview") private var askedForReview = false
+    @State private var official: WebPage?
     @State private var cardVerse: Verse?
     @State private var copies = 0
     @State private var showCopied = false
@@ -68,10 +76,14 @@ struct ChapterView: View {
                     .font(Theme.title(28)).foregroundStyle(Theme.heading)
                     .frame(maxWidth: .infinity)
                 Ornament(width: 170).padding(.bottom, 4)
+                chapterActions
                 ForEach(model.scripture.verses(book: ref.book, chapter: ref.chapter)) { verse in
                     Text("\(verse.verse)  \(verse.text)")
                         .font(.system(size: textSize, design: .serif))
                         .lineSpacing(6)
+                        // The scripture text is English, so it reads left to right everywhere.
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .environment(\.layoutDirection, .leftToRight)
                         .contextMenu {
                             Button("Make a verse card", systemImage: "photo") { cardVerse = verse }
                             Button("Copy verse", systemImage: "doc.on.doc") {
@@ -88,7 +100,13 @@ struct ChapterView: View {
         .background(Theme.background)
         .navigationTitle("\(ref.book) \(ref.chapter)")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $cardVerse) { VerseCardScreen(verse: $0) }
+        .onChange(of: model.wantsCard, initial: true) { _, wanted in
+            guard wanted else { return }
+            cardVerse = model.scripture.verse("2 Nephi 2:25")
+            model.wantsCard = false
+        }
+        .sheet(item: $cardVerse, onDismiss: askForReview) { VerseCardScreen(verse: $0) }
+        .sheet(item: $official) { SafariView(url: $0.url).ignoresSafeArea() }
         .overlay(alignment: .bottom) {
             if showCopied {
                 Label("Copied", systemImage: "checkmark")
@@ -101,8 +119,47 @@ struct ChapterView: View {
         }
         .sensoryFeedback(.success, trigger: copies)
         .onAppear {
-            if Shot.name == "card" { cardVerse = model.scripture.verse("2 Nephi 2:25") }
+            if Shot.name == "card" || Shot.name == "story" { cardVerse = model.scripture.verse("2 Nephi 2:25") }
+            if Shot.name == "chapter", let part = NarrationSection.containing(book: ref.book, chapter: ref.chapter) {
+                narration.play(part, autoplay: false)
+            }
         }
+    }
+
+    /// Hear the chapter read aloud, or read it in your own language on the official site.
+    @ViewBuilder private var chapterActions: some View {
+        VStack(spacing: 10) {
+            if let part = NarrationSection.containing(book: ref.book, chapter: ref.chapter) {
+                let playing = narration.section == part && (narration.isPlaying || narration.isLoading)
+                Button {
+                    narration.section == part ? narration.toggle() : narration.play(part)
+                } label: {
+                    Label {
+                        if playing { Text("Pause") } else { Text("Listen: \(part.title)") }
+                    } icon: {
+                        Image(systemName: playing ? "pause.fill" : "headphones")
+                    }
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+            }
+            let language = Bundle.main.preferredLocalizations.first ?? "en"
+            if !language.hasPrefix("en"),
+               let url = GospelLibrary.chapterURL(book: ref.book, chapter: ref.chapter, localization: language) {
+                Button("Read this chapter in your language (official site)") { official = WebPage(url: url) }
+                    .font(.footnote)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.bottom, 6)
+    }
+
+    /// Apple's own rating prompt, once, after someone has used the app on several days.
+    private func askForReview() {
+        guard !askedForReview, Shot.name.isEmpty,
+              model.reminder.activeDays.count >= ReviewReminder.minimumActiveDays else { return }
+        askedForReview = true
+        requestReview()
     }
 
     private func copied() {

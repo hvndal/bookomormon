@@ -26,7 +26,7 @@ struct PaywallScreen: View {
                     } else if store.purchasing == ProductID.unlock {
                         ProgressView().tint(Theme.onGold)
                     } else {
-                        Text(store.price(ProductID.unlock).map { "Unlock for \($0)" } ?? "Unlock")
+                        Text(store.price(ProductID.unlock).map { String(localized: "Unlock for \($0)") } ?? String(localized: "Unlock"))
                     }
                 }
                 .buttonStyle(GoldButtonStyle())
@@ -72,8 +72,10 @@ struct TipJarScreen: View {
                     Task { await store.buy(ProductID.casserole, quantity: quantity) }
                 } label: {
                     HStack {
-                        Text("Give \(quantity == 1 ? "a casserole" : "\(quantity) casseroles")")
-                            .contentTransition(.numericText(value: Double(quantity)))
+                        Group {
+                            if quantity == 1 { Text("Give a casserole") } else { Text("Give \(quantity) casseroles") }
+                        }
+                        .contentTransition(.numericText(value: Double(quantity)))
                         Spacer()
                         if store.purchasing == ProductID.casserole { ProgressView() }
                     }
@@ -104,7 +106,7 @@ struct TipJarScreen: View {
         .navigationTitle("Bring a casserole")
         .overlay(alignment: .bottom) { PlateBurst(trigger: store.successCount) }
         .sensoryFeedback(.success, trigger: store.successCount)
-        .onChange(of: store.successCount) { store.message = "Thank you. That means a lot." }
+        .onChange(of: store.successCount) { store.message = String(localized: "Thank you. That means a lot.") }
         .task { await store.loadProducts() }
     }
 
@@ -112,7 +114,7 @@ struct TipJarScreen: View {
         AppConfig.supportEmail.isEmpty ? nil : URL(string: "mailto:\(AppConfig.supportEmail)?subject=Suggestion")
     }
 
-    private func tier(_ id: String, _ title: String, _ detail: String) -> some View {
+    private func tier(_ id: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
         Button {
             Task { await store.buy(id) }
         } label: {
@@ -120,7 +122,7 @@ struct TipJarScreen: View {
                 HStack {
                     Text(title).font(.system(.headline, design: .serif))
                     Spacer()
-                    Text(store.owned.contains(id) ? "Yours" : store.price(id) ?? "—")
+                    if store.owned.contains(id) { Text("Yours") } else { Text(store.price(id) ?? "—") }
                 }
                 Text(detail).font(.caption).foregroundStyle(Theme.muted)
             }
@@ -158,10 +160,12 @@ struct SettingsScreen: View {
                     Button("Restore purchases") { Task { await store.restore() } }
                 }
                 Section("About") {
-                    Link("Open Gospel Library", destination: URL(string: "https://www.churchofjesuschrist.org/study/scriptures/bofm?lang=eng")!)
+                    Link("Open Gospel Library", destination: URL(string: "https://www.churchofjesuschrist.org/study/scriptures/bofm?lang=\(GospelLibrary.language(for: Bundle.main.preferredLocalizations.first ?? "en"))")!)
                     Text("\(AppConfig.name) is an independent study companion. It is not affiliated with, sponsored by or endorsed by The Church of Jesus Christ of Latter-day Saints.")
                         .font(.footnote).foregroundStyle(Theme.muted)
                     Text("Classic paintings: public domain, The Metropolitan Museum of Art. Other art was made for this app with AI.")
+                        .font(.footnote).foregroundStyle(Theme.muted)
+                    Text("Narration: LibriVox volunteers, public domain, hosted by the Internet Archive.")
                         .font(.footnote).foregroundStyle(Theme.muted)
                 }
             }

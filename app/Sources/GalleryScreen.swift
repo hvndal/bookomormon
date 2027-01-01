@@ -16,11 +16,11 @@ struct Artwork: Identifiable, Hashable {
         .init(id: "painting03", title: "Isola Bella in Lago Maggiore", credit: "Sanford Robinson Gifford, 1871"),
         .init(id: "painting04", title: "A Gorge in the Mountains", credit: "Sanford Robinson Gifford, 1862"),
         .init(id: "painting05", title: "The Valley of Wyoming", credit: "Jasper Francis Cropsey, 1865"),
-        .init(id: "painting06", title: "Spring Blossoms, Montclair", credit: "George Inness, about 1891"),
+        .init(id: "painting06", title: "Spring Blossoms, Montclair", credit: "George Inness, c. 1891"),
         .init(id: "painting07", title: "Delaware Water Gap", credit: "George Inness, 1861"),
-        .init(id: "painting08", title: "The Aegean Sea", credit: "Frederic Edwin Church, about 1877"),
+        .init(id: "painting08", title: "The Aegean Sea", credit: "Frederic Edwin Church, c. 1877"),
         .init(id: "painting09", title: "Mountain Scene", credit: "Albert Bierstadt, 1880–90"),
-        .init(id: "painting10", title: "Clouds", credit: "Thomas Cole, about 1838"),
+        .init(id: "painting10", title: "Clouds", credit: "Thomas Cole, c. 1838"),
         .init(id: "painting11", title: "Lake George, Free Study", credit: "John Frederick Kensett, 1872")
     ]
 }
@@ -59,7 +59,7 @@ struct GalleryScreen: View {
                         .zoomSource(art.id, in: zoom)
                 }
                 .buttonStyle(CardPressStyle())
-                .accessibilityLabel("\(art.title), \(art.credit)")
+                .accessibilityLabel("\(localized(art.title)), \(localized(art.credit))")
                 .softScroll()
             }
         }
@@ -74,10 +74,10 @@ struct PaintingView: View {
         ZStack(alignment: .bottom) {
             Painting(name: art.id).ignoresSafeArea()
             VStack(alignment: .leading, spacing: 8) {
-                Text(art.title).font(Theme.title(22))
-                Text(art.credit).font(.caption)
+                Text(LocalizedStringKey(art.title)).font(Theme.title(22))
+                Text(LocalizedStringKey(art.credit)).font(.caption)
                 HStack {
-                    ShareLink(item: Image(art.id), preview: SharePreview(art.title, image: Image(art.id))) {
+                    ShareLink(item: Image(art.id), preview: SharePreview(localized(art.title), image: Image(art.id))) {
                         Text("Share or save")
                     }
                     .buttonStyle(GoldButtonStyle())

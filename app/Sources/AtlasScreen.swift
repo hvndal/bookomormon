@@ -26,6 +26,8 @@ struct AtlasScreen: View {
                         .background(Theme.surface, in: Capsule())
                         .padding(12)
                 }
+                // A map keeps its west on the left, also in right-to-left languages.
+                .environment(\.layoutDirection, .leftToRight)
             }
             .navigationTitle("The Atlas")
             .navigationBarTitleDisplayMode(.inline)
@@ -54,7 +56,7 @@ struct AtlasScreen: View {
         } label: {
             HStack(spacing: 4) {
                 Image(systemName: open ? "circle.fill" : "lock.fill").font(.caption2)
-                Text(place.name).font(.system(.subheadline, design: .serif).weight(.semibold))
+                Text(LocalizedStringKey(place.name)).font(.system(.subheadline, design: .serif).weight(.semibold))
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
@@ -144,10 +146,10 @@ struct PlaceSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(place.name).font(Theme.title(26)).foregroundStyle(Theme.heading)
-                Text(place.summary).font(Theme.body)
+                Text(LocalizedStringKey(place.name)).font(Theme.title(26)).foregroundStyle(Theme.heading)
+                Text(LocalizedStringKey(place.summary)).font(Theme.body)
                 ForEach(Timeline.events.filter { $0.placeID == place.id }) { event in
-                    Button("\(event.title) · \(event.chapterLabel)") {
+                    Button("\(localized(event.title)) · \(event.chapterLabel)") {
                         dismiss()
                         model.open(ChapterRef(book: event.book, chapter: event.chapter))
                     }

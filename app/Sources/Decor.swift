@@ -59,3 +59,20 @@ private struct SoftScroll: ViewModifier {
         }
     }
 }
+
+/// A pointed window arch, used to frame art like a church window.
+struct Arch: Shape {
+    func path(in rect: CGRect) -> Path {
+        let spring = rect.minY + min(rect.width * 0.55, rect.height * 0.5)
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.minX, y: spring))
+        path.addQuadCurve(to: CGPoint(x: rect.midX, y: rect.minY),
+                          control: CGPoint(x: rect.minX, y: rect.minY + rect.width * 0.08))
+        path.addQuadCurve(to: CGPoint(x: rect.maxX, y: spring),
+                          control: CGPoint(x: rect.maxX, y: rect.minY + rect.width * 0.08))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+        path.closeSubpath()
+        return path
+    }
+}

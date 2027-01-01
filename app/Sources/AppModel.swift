@@ -30,6 +30,13 @@ final class AppModel {
     var tab: AppTab = .journey
     var readPath: [ChapterRef] = []
     var focusedPlaceID: String?
+    var timelinePath: [TimelineEvent] = []
+    var timelineOrder: TimelineOrder = .book
+    var searchQuery = ""
+    var searching = false
+    /// Set by a link that asks for a verse card, or for something behind the unlock.
+    var wantsCard = false
+    var wantsPaywall = false
     /// First-arrival animations play once per launch, not on every return.
     var timelineRevealed = false
     var atlasRevealed = false
@@ -53,7 +60,12 @@ final class AppModel {
         default: break
         }
         if Shot.name == "chapter" { readPath = [ChapterRef(book: "1 Nephi", chapter: 1)] }
-        if Shot.name == "card" { readPath = [ChapterRef(book: "2 Nephi", chapter: 2)] }
+        if Shot.name == "card" || Shot.name == "story" { readPath = [ChapterRef(book: "2 Nephi", chapter: 2)] }
+        if Shot.name == "search" { searchQuery = "faith" }
+        if Shot.name == "chronological" { timelineOrder = .happened }
+        if Shot.name.hasPrefix("event-"), let event = Timeline.events.first(where: { "event-\($0.id)" == Shot.name }) {
+            timelinePath = [event]
+        }
         #endif
     }
 

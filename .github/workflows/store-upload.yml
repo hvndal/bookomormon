@@ -1,0 +1,46 @@
+name: Upload store listing
+# Sends the listing text and screenshots of a finished build run to App Store Connect.
+# It changes the draft version's page only. It never uploads a build and never submits for review.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The "iOS build and screenshots" run to take store-assets from
+        required: true
+      confirm:
+        description: Type upload to replace the draft listing and screenshots
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  upload:
+    if: ${{ inputs.confirm == 'upload' }}
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: store-assets
+          path: store-assets
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Upload with fastlane
+        run: |
+          gem install --user-install --no-document fastlane > /dev/null
+          export PATH="$(ruby -e 'puts Gem.user_dir')/bin:$PATH"
+          python3 - <<'PY'
+          import json, os
+          json.dump({"key_id": os.environ["ASC_KEY_ID"], "issuer_id": os.environ["ASC_ISSUER_ID"],
+                     "key": os.environ["ASC_KEY_P8"]}, open(os.environ["RUNNER_TEMP"] + "/asc.json", "w"))
+          PY
+          fastlane deliver --api_key_path "$RUNNER_TEMP/asc.json" --app_identifier com.hvndal.scriptureatlas \
+            --metadata_path store-assets/fastlane/metadata --screenshots_path store-assets/fastlane/screenshots \
+            --skip_binary_upload true --submit_for_review false --overwrite_screenshots true \
+            --run_precheck_before_submit false --force true
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc.json"
