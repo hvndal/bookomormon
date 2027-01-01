@@ -52,7 +52,7 @@ const panels = [
   ['Book order, or as it happened', 'One tap untangles the record'],
   ['Walk the land', 'Full map with one-time unlock'],
   ['Read and search every verse', 'Offline · no account'],
-  ['Share a verse worth keeping', 'Verse cards on classic paintings'],
+  ['Share a verse worth keeping', 'Verse cards on luminous paintings'],
   ['Day or night, no ads', 'No subscription · no tracking'],
 ];
 

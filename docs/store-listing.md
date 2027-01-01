@@ -652,7 +652,7 @@ Made for en-US (`store/screenshots/en-US`). Other locales reuse them until the a
 | 1 | See the whole story, in order | Book order or as it happened | Timeline |
 | 2 | Walk the land | Every place, drawn from the text | Atlas and place sheet |
 | 3 | Read and search offline | Every verse, no account | Reader |
-| 4 | Share a verse worth keeping | On 19th-century paintings | Verse card |
+| 5 | Share a verse worth keeping | Verse cards on luminous paintings | Verse card |
 | 5 | A gallery in your pocket | Public-domain masterpieces | Gallery |
 | 6 | Day or night | No ads. No subscription. | Night mode |
 
