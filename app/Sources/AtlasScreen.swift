@@ -154,7 +154,8 @@ struct PlaceSheet: View {
                         model.open(ChapterRef(book: event.book, chapter: event.chapter))
                     } label: {
                         // The dot stays with the title when a long row wraps, and wrapped lines align left.
-                        Text(verbatim: "\(localized(event.title))\u{00A0}· \(event.chapterLabel)")
+                        // A reference such as "Helaman 13" moves to the next line whole.
+                        Text(verbatim: "\(localized(event.title))\u{00A0}· \(event.chapterLabel.replacingOccurrences(of: " ", with: "\u{00A0}"))")
                             .multilineTextAlignment(.leading)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }

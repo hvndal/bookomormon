@@ -221,7 +221,7 @@ function search(folder, copy, lang) {
 
 // Square pictures for purchases featured on the store page. No words, no screenshots.
 const casserole = `<g transform="translate(512 560) scale(.85)" stroke="#7a5a1c" stroke-width="14" stroke-linejoin="round">
-  ${[-110, 0, 110].map(x => `<path d="M${x} -235c-34 -36 34 -60 0 -104" fill="none" stroke="#FFF6DC" stroke-linecap="round" stroke-width="16"/>`).join('')}
+  ${[-110, 0, 110].map(x => `<path d="M${x} -228c-20 -20 20 -34 0 -56" fill="none" stroke="#FFF6DC" stroke-linecap="round" stroke-width="16"/>`).join('')}
   <path d="M-250 -60h500c0 130-60 190-250 190s-250-60-250-190z" fill="#C9A24E"/>
   <path d="M-250 -40h-70a36 36 0 0 0 0 72h84M250 -40h70a36 36 0 0 1 0 72h-84" fill="none"/>
   <path d="M-285 -60c0-66 128-116 285-116s285 50 285 116z" fill="#EBD494"/>
