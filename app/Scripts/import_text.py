@@ -5,9 +5,11 @@ Usage: import_text.py [input.txt]
 With no input it downloads Project Gutenberg eBook 17 as PREVIEW TEXT ONLY:
 that file has wording newer than 1920, so it must be replaced before release.
 """
+import http.client
 import pathlib
 import re
 import sys
+import time
 import urllib.request
 
 BOOKS = ["1 Nephi", "2 Nephi", "Jacob", "Enos", "Jarom", "Omni", "Words of Mormon",
@@ -63,12 +65,32 @@ def parse(raw):
     return verses
 
 
+SOURCES = [
+    "https://www.gutenberg.org/cache/epub/17/pg17.txt",
+    "https://gutenberg.pglaf.org/cache/epub/17/pg17.txt",
+]
+
+
+def download():
+    """The text, trying each source a few times: build machines sometimes fail to look one up."""
+    error = None
+    for attempt in range(3):
+        for url in SOURCES:
+            try:
+                with urllib.request.urlopen(url, timeout=60) as response:
+                    return response.read().decode("utf-8-sig")
+            except (OSError, http.client.HTTPException) as failure:
+                error = failure
+                print(f"{url}: {failure}", file=sys.stderr, flush=True)
+        time.sleep(20 * (attempt + 1))
+    sys.exit(f"Could not download the text: {error}")
+
+
 def main():
     if len(sys.argv) > 1:
         raw = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8-sig")
     else:
-        url = "https://www.gutenberg.org/cache/epub/17/pg17.txt"
-        raw = urllib.request.urlopen(url, timeout=60).read().decode("utf-8-sig")
+        raw = download()
     verses = parse(raw)
     missing = [b for b in BOOKS if not any(k[0] == b for k in verses)]
     if missing or len(verses) < 6000:
