@@ -13,6 +13,8 @@ jobs:
   build:
     if: ${{ !inputs.shots_run }}
     runs-on: macos-26-intel
+    # A step that hangs should fail quickly instead of holding a runner for hours.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Core tests
@@ -21,8 +23,7 @@ jobs:
         run: |
           python3 app/Scripts/import_text.py
           python3 app/Scripts/check_refs.py
-          brew install xcodegen
-          cd app && xcodegen
+          bash app/Scripts/xcodegen.sh
       - name: Build for simulator
         run: |
           set -o pipefail
@@ -43,6 +44,7 @@ jobs:
     needs: build
     if: ${{ !inputs.shots_run }}
     runs-on: macos-26-intel
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:

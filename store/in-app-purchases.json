@@ -1,0 +1,686 @@
+{
+ "en-US": {
+  "unlock.full": {
+   "name": "Unlock the whole record",
+   "description": "The whole timeline and every place on the map"
+  },
+  "tip.casserole": {
+   "name": "Bring a casserole",
+   "description": "A tip that supports the app"
+  },
+  "supporter.ward": {
+   "name": "Feed the whole ward",
+   "description": "Includes the full unlock, with our thanks"
+  },
+  "supporter.stake": {
+   "name": "Feed the whole stake",
+   "description": "Full unlock, with our deepest thanks"
+  }
+ },
+ "en-GB": {
+  "unlock.full": {
+   "name": "Unlock the whole record",
+   "description": "The whole timeline and every place on the map"
+  },
+  "tip.casserole": {
+   "name": "Bring a casserole",
+   "description": "A tip that supports the app"
+  },
+  "supporter.ward": {
+   "name": "Feed the whole ward",
+   "description": "Includes the full unlock, with our thanks"
+  },
+  "supporter.stake": {
+   "name": "Feed the whole stake",
+   "description": "Full unlock, with our deepest thanks"
+  }
+ },
+ "en-CA": {
+  "unlock.full": {
+   "name": "Unlock the whole record",
+   "description": "The whole timeline and every place on the map"
+  },
+  "tip.casserole": {
+   "name": "Bring a casserole",
+   "description": "A tip that supports the app"
+  },
+  "supporter.ward": {
+   "name": "Feed the whole ward",
+   "description": "Includes the full unlock, with our thanks"
+  },
+  "supporter.stake": {
+   "name": "Feed the whole stake",
+   "description": "Full unlock, with our deepest thanks"
+  }
+ },
+ "en-AU": {
+  "unlock.full": {
+   "name": "Unlock the whole record",
+   "description": "The whole timeline and every place on the map"
+  },
+  "tip.casserole": {
+   "name": "Bring a casserole",
+   "description": "A tip that supports the app"
+  },
+  "supporter.ward": {
+   "name": "Feed the whole ward",
+   "description": "Includes the full unlock, with our thanks"
+  },
+  "supporter.stake": {
+   "name": "Feed the whole stake",
+   "description": "Full unlock, with our deepest thanks"
+  }
+ },
+ "es-MX": {
+  "unlock.full": {
+   "name": "Desbloquea todos los anales",
+   "description": "Toda la cronología y cada lugar del mapa"
+  },
+  "tip.casserole": {
+   "name": "Trae una lasaña",
+   "description": "Una propina que apoya la app"
+  },
+  "supporter.ward": {
+   "name": "Da de comer a todo el barrio",
+   "description": "Incluye el desbloqueo completo. ¡Gracias!"
+  },
+  "supporter.stake": {
+   "name": "Da de comer a toda la estaca",
+   "description": "Desbloqueo completo y un enorme gracias"
+  }
+ },
+ "es-ES": {
+  "unlock.full": {
+   "name": "Desbloquea todos los anales",
+   "description": "Toda la cronología y cada lugar del mapa"
+  },
+  "tip.casserole": {
+   "name": "Trae una lasaña",
+   "description": "Una propina que apoya la app"
+  },
+  "supporter.ward": {
+   "name": "Da de comer a todo el barrio",
+   "description": "Incluye el desbloqueo completo. ¡Gracias!"
+  },
+  "supporter.stake": {
+   "name": "Da de comer a toda la estaca",
+   "description": "Desbloqueo completo y un enorme gracias"
+  }
+ },
+ "pt-BR": {
+  "unlock.full": {
+   "name": "Desbloqueie todo o registro",
+   "description": "Toda a linha do tempo e cada lugar do mapa"
+  },
+  "tip.casserole": {
+   "name": "Levar uma lasanha",
+   "description": "Uma gorjeta que apoia o app"
+  },
+  "supporter.ward": {
+   "name": "Alimentar a ala inteira",
+   "description": "Inclui o desbloqueio completo. Obrigado!"
+  },
+  "supporter.stake": {
+   "name": "Alimentar a estaca inteira",
+   "description": "Desbloqueio completo e imensa gratidão"
+  }
+ },
+ "pt-PT": {
+  "unlock.full": {
+   "name": "Desbloqueie o registo completo",
+   "description": "Toda a cronologia e todos os locais do mapa"
+  },
+  "tip.casserole": {
+   "name": "Levar um empadão",
+   "description": "Uma gorjeta que apoia a aplicação"
+  },
+  "supporter.ward": {
+   "name": "Alimentar toda a ala",
+   "description": "Inclui o desbloqueio total. Obrigado!"
+  },
+  "supporter.stake": {
+   "name": "Alimentar toda a estaca",
+   "description": "Desbloqueio total e profunda gratidão"
+  }
+ },
+ "fr-FR": {
+  "unlock.full": {
+   "name": "Débloquez toutes les annales",
+   "description": "Toute la chronologie et toute la carte"
+  },
+  "tip.casserole": {
+   "name": "Apporter un gratin",
+   "description": "Un pourboire qui soutient l’application"
+  },
+  "supporter.ward": {
+   "name": "Nourrir toute la paroisse",
+   "description": "Accès complet inclus, avec nos remerciements"
+  },
+  "supporter.stake": {
+   "name": "Nourrir tout le pieu",
+   "description": "Accès complet, avec notre profonde gratitude"
+  }
+ },
+ "fr-CA": {
+  "unlock.full": {
+   "name": "Débloquez toutes les annales",
+   "description": "Toute la chronologie et toute la carte"
+  },
+  "tip.casserole": {
+   "name": "Apporter un gratin",
+   "description": "Un pourboire qui soutient l’application"
+  },
+  "supporter.ward": {
+   "name": "Nourrir toute la paroisse",
+   "description": "Accès complet inclus, avec nos remerciements"
+  },
+  "supporter.stake": {
+   "name": "Nourrir tout le pieu",
+   "description": "Accès complet, avec notre profonde gratitude"
+  }
+ },
+ "de-DE": {
+  "unlock.full": {
+   "name": "Ganzen Bericht freischalten",
+   "description": "Die ganze Zeitleiste und alle Orte der Karte"
+  },
+  "tip.casserole": {
+   "name": "Bring einen Auflauf vorbei",
+   "description": "Ein Trinkgeld, das die App unterstützt"
+  },
+  "supporter.ward": {
+   "name": "Die ganze Gemeinde satt machen",
+   "description": "Schaltet alles frei, mit unserem Dank"
+  },
+  "supporter.stake": {
+   "name": "Den ganzen Pfahl satt machen",
+   "description": "Schaltet alles frei, mit herzlichstem Dank"
+  }
+ },
+ "it": {
+  "unlock.full": {
+   "name": "Sblocca tutti gli annali",
+   "description": "Tutta la linea del tempo e tutta la mappa"
+  },
+  "tip.casserole": {
+   "name": "Porta le lasagne",
+   "description": "Una mancia a sostegno dell’app"
+  },
+  "supporter.ward": {
+   "name": "Sfama tutto il rione",
+   "description": "Include lo sblocco completo. Grazie!"
+  },
+  "supporter.stake": {
+   "name": "Sfama tutto il palo",
+   "description": "Sblocco completo e un grazie di cuore"
+  }
+ },
+ "nl": {
+  "unlock.full": {
+   "name": "Ontgrendel de hele kroniek",
+   "description": "De hele tijdlijn en alle plaatsen op de kaart"
+  },
+  "tip.casserole": {
+   "name": "Breng een ovenschotel",
+   "description": "Een fooi om de app te steunen"
+  },
+  "supporter.ward": {
+   "name": "Eten voor de hele wijk",
+   "description": "Inclusief volledige ontgrendeling, met dank"
+  },
+  "supporter.stake": {
+   "name": "Eten voor de hele ring",
+   "description": "Volledige ontgrendeling, met hartelijke dank"
+  }
+ },
+ "sv": {
+  "unlock.full": {
+   "name": "Lås upp hela uppteckningen",
+   "description": "Hela tidslinjen och alla platser på kartan"
+  },
+  "tip.casserole": {
+   "name": "Ta med en gratäng",
+   "description": "Dricks som stöttar appen"
+  },
+  "supporter.ward": {
+   "name": "Mätta hela församlingen",
+   "description": "Allt innehåll låses upp, med vårt tack"
+  },
+  "supporter.stake": {
+   "name": "Mätta hela staven",
+   "description": "Allt låses upp, med vårt varmaste tack"
+  }
+ },
+ "da": {
+  "unlock.full": {
+   "name": "Lås op for hele optegnelsen",
+   "description": "Hele tidslinjen og alle steder på kortet"
+  },
+  "tip.casserole": {
+   "name": "Kom med en gryderet",
+   "description": "Drikkepenge, der støtter appen"
+  },
+  "supporter.ward": {
+   "name": "Mæt hele menigheden",
+   "description": "Giver adgang til alt indhold, med vores tak"
+  },
+  "supporter.stake": {
+   "name": "Mæt hele staven",
+   "description": "Adgang til alt, med vores dybfølte tak"
+  }
+ },
+ "no": {
+  "unlock.full": {
+   "name": "Lås opp hele opptegnelsen",
+   "description": "Hele tidslinjen og alle steder på kartet"
+  },
+  "tip.casserole": {
+   "name": "Ta med en gryterett",
+   "description": "Tips som støtter appen"
+  },
+  "supporter.ward": {
+   "name": "Mett hele menigheten",
+   "description": "Gir tilgang til alt innhold, med vår takk"
+  },
+  "supporter.stake": {
+   "name": "Mett hele staven",
+   "description": "Tilgang til alt, med vår dypeste takk"
+  }
+ },
+ "fi": {
+  "unlock.full": {
+   "name": "Avaa koko aikakirja",
+   "description": "Koko aikajana ja kaikki kartan paikat"
+  },
+  "tip.casserole": {
+   "name": "Tuo piirakka",
+   "description": "Juomaraha, joka tukee sovellusta"
+  },
+  "supporter.ward": {
+   "name": "Ruoki koko seurakunta",
+   "description": "Avaa koko sisällön, kiitoksen kera"
+  },
+  "supporter.stake": {
+   "name": "Ruoki koko vaarna",
+   "description": "Avaa kaiken, sydämellisen kiitoksen kera"
+  }
+ },
+ "pl": {
+  "unlock.full": {
+   "name": "Odblokuj całą kronikę",
+   "description": "Cała oś czasu i wszystkie miejsca na mapie"
+  },
+  "tip.casserole": {
+   "name": "Przynieś zapiekankę",
+   "description": "Napiwek na wsparcie aplikacji"
+  },
+  "supporter.ward": {
+   "name": "Nakarm cały okręg",
+   "description": "Obejmuje pełny dostęp, z podziękowaniami"
+  },
+  "supporter.stake": {
+   "name": "Nakarm cały palik",
+   "description": "Pełny dostęp i ogromne podziękowania"
+  }
+ },
+ "cs": {
+  "unlock.full": {
+   "name": "Odemkněte celý záznam",
+   "description": "Celá časová osa a všechna místa na mapě"
+  },
+  "tip.casserole": {
+   "name": "Přineste zapékanku",
+   "description": "Spropitné na podporu aplikace"
+  },
+  "supporter.ward": {
+   "name": "Nakrmit celý sbor",
+   "description": "Zahrnuje plný přístup a naše poděkování"
+  },
+  "supporter.stake": {
+   "name": "Nakrmit celý kůl",
+   "description": "Plný přístup a naše nejhlubší poděkování"
+  }
+ },
+ "sk": {
+  "unlock.full": {
+   "name": "Odomknite celý záznam",
+   "description": "Celá časová os a všetky miesta na mape"
+  },
+  "tip.casserole": {
+   "name": "Prineste zapekanku",
+   "description": "Prepitné na podporu aplikácie"
+  },
+  "supporter.ward": {
+   "name": "Nakŕmiť celý zbor",
+   "description": "Zahŕňa plný prístup a naše poďakovanie"
+  },
+  "supporter.stake": {
+   "name": "Nakŕmiť celý kôl",
+   "description": "Plný prístup a naše najhlbšie poďakovanie"
+  }
+ },
+ "sl": {
+  "unlock.full": {
+   "name": "Odkleni celoten zapis",
+   "description": "Celotna časovnica in vsi kraji na zemljevidu"
+  },
+  "tip.casserole": {
+   "name": "Prinesi potico",
+   "description": "Napitnina v podporo aplikaciji"
+  },
+  "supporter.ward": {
+   "name": "Nahrani ves oddelek",
+   "description": "Vključuje popoln dostop, z našo zahvalo"
+  },
+  "supporter.stake": {
+   "name": "Nahrani ves kol",
+   "description": "Popoln dostop, z našo najglobljo zahvalo"
+  }
+ },
+ "hr": {
+  "unlock.full": {
+   "name": "Otključaj cijeli zapis",
+   "description": "Cijela vremenska crta i sva mjesta na karti"
+  },
+  "tip.casserole": {
+   "name": "Donesi kolač",
+   "description": "Napojnica za podršku aplikaciji"
+  },
+  "supporter.ward": {
+   "name": "Nahrani cijeli odjel",
+   "description": "Uključuje potpuno otključavanje, uz zahvalu"
+  },
+  "supporter.stake": {
+   "name": "Nahrani cijeli kolčić",
+   "description": "Potpuno otključavanje, uz najdublju zahvalu"
+  }
+ },
+ "hu": {
+  "unlock.full": {
+   "name": "A teljes feljegyzés feloldása",
+   "description": "A teljes idővonal és a térkép minden helye"
+  },
+  "tip.casserole": {
+   "name": "Hozz egy rakott krumplit",
+   "description": "Borravaló az alkalmazás támogatására"
+  },
+  "supporter.ward": {
+   "name": "Lakasd jól az egyházközséget",
+   "description": "Teljes feloldás, köszönetünk jeléül"
+  },
+  "supporter.stake": {
+   "name": "Lakasd jól az egész cöveket",
+   "description": "Teljes feloldás, legmélyebb hálánk jeléül"
+  }
+ },
+ "ro": {
+  "unlock.full": {
+   "name": "Deblochează toată cronica",
+   "description": "Toată cronologia și fiecare loc de pe hartă"
+  },
+  "tip.casserole": {
+   "name": "Adu o plăcintă",
+   "description": "Un bacșiș care sprijină aplicația"
+  },
+  "supporter.ward": {
+   "name": "Hrănește toată episcopia",
+   "description": "Include deblocarea completă. Mulțumim!"
+  },
+  "supporter.stake": {
+   "name": "Hrănește tot țărușul",
+   "description": "Deblocare completă și calde mulțumiri"
+  }
+ },
+ "el": {
+  "unlock.full": {
+   "name": "Ξεκλειδώστε όλο το χρονικό",
+   "description": "Όλο το χρονολόγιο και όλος ο χάρτης"
+  },
+  "tip.casserole": {
+   "name": "Φέρτε μια πίτα",
+   "description": "Φιλοδώρημα για τη στήριξη της εφαρμογής"
+  },
+  "supporter.ward": {
+   "name": "Κεράστε όλο τον τομέα",
+   "description": "Πλήρες ξεκλείδωμα, με τις ευχαριστίες μας"
+  },
+  "supporter.stake": {
+   "name": "Κεράστε όλο τον πάσσαλο",
+   "description": "Πλήρες ξεκλείδωμα και θερμές ευχαριστίες"
+  }
+ },
+ "ru": {
+  "unlock.full": {
+   "name": "Откройте всю летопись",
+   "description": "Вся хронология и все места на карте"
+  },
+  "tip.casserole": {
+   "name": "Принести пирог",
+   "description": "Чаевые в поддержку приложения"
+  },
+  "supporter.ward": {
+   "name": "Накормить весь приход",
+   "description": "Полный доступ и наша благодарность"
+  },
+  "supporter.stake": {
+   "name": "Накормить весь кол",
+   "description": "Полный доступ и глубочайшая благодарность"
+  }
+ },
+ "uk": {
+  "unlock.full": {
+   "name": "Відкрийте весь літопис",
+   "description": "Уся хронологія та всі місця на карті"
+  },
+  "tip.casserole": {
+   "name": "Принести пиріг",
+   "description": "Чайові на підтримку застосунку"
+  },
+  "supporter.ward": {
+   "name": "Нагодувати весь приход",
+   "description": "Повний доступ і наша подяка"
+  },
+  "supporter.stake": {
+   "name": "Нагодувати весь кіл",
+   "description": "Повний доступ і наша найщиріша подяка"
+  }
+ },
+ "tr": {
+  "unlock.full": {
+   "name": "Tüm kayıtların kilidini aç",
+   "description": "Tüm zaman çizelgesi ve haritadaki her yer"
+  },
+  "tip.casserole": {
+   "name": "Bir tepsi börek getir",
+   "description": "Uygulamayı destekleyen bir bahşiş"
+  },
+  "supporter.ward": {
+   "name": "Bütün mahalleyi doyur",
+   "description": "Tam erişim dahil, teşekkürlerimizle"
+  },
+  "supporter.stake": {
+   "name": "Bütün çadır kazığını doyur",
+   "description": "Tam erişim dahil, en içten teşekkürlerimizle"
+  }
+ },
+ "ar": {
+  "unlock.full": {
+   "name": "افتح السجل كاملًا",
+   "description": "الخط الزمني كاملًا وكل أماكن الخريطة"
+  },
+  "tip.casserole": {
+   "name": "أحضِر طبقًا منزليًا",
+   "description": "إكرامية لدعم التطبيق"
+  },
+  "supporter.ward": {
+   "name": "أطعِم الجناح كله",
+   "description": "يشمل فتح كل المحتوى، مع شكرنا"
+  },
+  "supporter.stake": {
+   "name": "أطعِم الوتد كله",
+   "description": "يشمل فتح كل المحتوى، مع عميق شكرنا"
+  }
+ },
+ "hi": {
+  "unlock.full": {
+   "name": "पूरा अभिलेख अनलॉक करें",
+   "description": "पूरी समयरेखा और नक्शे का हर स्थान"
+  },
+  "tip.casserole": {
+   "name": "हलवा लेकर आइए",
+   "description": "ऐप के सहयोग के लिए एक टिप"
+  },
+  "supporter.ward": {
+   "name": "पूरे वार्ड को खिलाएं",
+   "description": "पूरा अनलॉक शामिल, धन्यवाद के साथ"
+  },
+  "supporter.stake": {
+   "name": "पूरे स्टेक को खिलाएं",
+   "description": "पूरा अनलॉक शामिल, दिल से धन्यवाद के साथ"
+  }
+ },
+ "id": {
+  "unlock.full": {
+   "name": "Buka seluruh catatan",
+   "description": "Seluruh lini masa dan setiap tempat di peta"
+  },
+  "tip.casserole": {
+   "name": "Bawakan rantang",
+   "description": "Tip untuk mendukung aplikasi ini"
+  },
+  "supporter.ward": {
+   "name": "Traktir seluruh lingkungan",
+   "description": "Termasuk akses penuh, dengan terima kasih"
+  },
+  "supporter.stake": {
+   "name": "Traktir seluruh pasak",
+   "description": "Akses penuh, dengan terima kasih mendalam"
+  }
+ },
+ "ms": {
+  "unlock.full": {
+   "name": "Buka keseluruhan catatan",
+   "description": "Seluruh garis masa dan setiap tempat di peta"
+  },
+  "tip.casserole": {
+   "name": "Bawakan juadah",
+   "description": "Tip untuk menyokong aplikasi ini"
+  },
+  "supporter.ward": {
+   "name": "Jamu semua ahli bahagian",
+   "description": "Termasuk akses penuh. Terima kasih!"
+  },
+  "supporter.stake": {
+   "name": "Jamu semua ahli pancang",
+   "description": "Akses penuh, dengan penghargaan tertinggi"
+  }
+ },
+ "th": {
+  "unlock.full": {
+   "name": "ปลดล็อกบันทึกทั้งหมด",
+   "description": "ทุกเหตุการณ์ในเส้นเวลาและทุกสถานที่บนแผนที่"
+  },
+  "tip.casserole": {
+   "name": "หิ้วปิ่นโตมาฝาก",
+   "description": "ทิปเพื่อสนับสนุนแอปนี้"
+  },
+  "supporter.ward": {
+   "name": "เลี้ยงทั้งวอร์ด",
+   "description": "รวมการปลดล็อกทั้งหมด พร้อมคำขอบคุณจากเรา"
+  },
+  "supporter.stake": {
+   "name": "เลี้ยงทั้งสเตค",
+   "description": "ปลดล็อกทั้งหมด พร้อมคำขอบคุณอย่างสุดซึ้ง"
+  }
+ },
+ "vi": {
+  "unlock.full": {
+   "name": "Mở khóa trọn biên sử",
+   "description": "Cả dòng thời gian và mọi địa danh trên bản đồ"
+  },
+  "tip.casserole": {
+   "name": "Mang món ngon sang",
+   "description": "Khoản ủng hộ cho ứng dụng"
+  },
+  "supporter.ward": {
+   "name": "Đãi cả tiểu giáo khu",
+   "description": "Gồm mở khóa toàn bộ, kèm lời cảm ơn"
+  },
+  "supporter.stake": {
+   "name": "Đãi cả giáo khu",
+   "description": "Mở khóa toàn bộ, kèm lòng biết ơn sâu sắc"
+  }
+ },
+ "ja": {
+  "unlock.full": {
+   "name": "記録全体をロック解除",
+   "description": "年表のすべての出来事と地図のすべての場所"
+  },
+  "tip.casserole": {
+   "name": "差し入れをする",
+   "description": "アプリを応援するチップ"
+  },
+  "supporter.ward": {
+   "name": "ワードのみんなにごちそう",
+   "description": "感謝を込めて、全機能のロック解除が含まれます"
+  },
+  "supporter.stake": {
+   "name": "ステークのみんなにごちそう",
+   "description": "心からの感謝を込めて、全機能のロック解除が含まれます"
+  }
+ },
+ "ko": {
+  "unlock.full": {
+   "name": "전체 기록 잠금 해제",
+   "description": "연대표의 모든 사건과 지도의 모든 장소"
+  },
+  "tip.casserole": {
+   "name": "반찬 한 통 가져다주기",
+   "description": "앱을 응원하는 작은 후원"
+  },
+  "supporter.ward": {
+   "name": "온 와드에 한턱내기",
+   "description": "감사의 마음을 담아 전체 잠금 해제를 드립니다"
+  },
+  "supporter.stake": {
+   "name": "온 스테이크에 한턱내기",
+   "description": "깊은 감사의 마음을 담아 전체 잠금 해제를 드립니다"
+  }
+ },
+ "zh-Hant": {
+  "unlock.full": {
+   "name": "解鎖完整紀錄",
+   "description": "時間軸上的所有事件與地圖上的所有地點"
+  },
+  "tip.casserole": {
+   "name": "送上一鍋熱湯",
+   "description": "支持這款 App 的打賞"
+  },
+  "supporter.ward": {
+   "name": "請全支會吃飯",
+   "description": "含完整解鎖，謹表謝意"
+  },
+  "supporter.stake": {
+   "name": "請全支聯會吃飯",
+   "description": "含完整解鎖，謹致最深謝意"
+  }
+ },
+ "zh-Hans": {
+  "unlock.full": {
+   "name": "解锁完整纪录",
+   "description": "时间轴上的所有事件与地图上的所有地点"
+  },
+  "tip.casserole": {
+   "name": "送上一锅热汤",
+   "description": "支持这款 App 的打赏"
+  },
+  "supporter.ward": {
+   "name": "请全支会吃饭",
+   "description": "含完整解锁，谨表谢意"
+  },
+  "supporter.stake": {
+   "name": "请全支联会吃饭",
+   "description": "含完整解锁，谨致最深谢意"
+  }
+ }
+}

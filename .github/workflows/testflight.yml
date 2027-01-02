@@ -31,6 +31,7 @@ jobs:
     needs: secrets
     if: ${{ !inputs.check_only }}
     runs-on: macos-26-intel
+    timeout-minutes: 60
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -43,8 +44,7 @@ jobs:
       - name: Generate preview text and project
         run: |
           python3 app/Scripts/import_text.py
-          brew install xcodegen
-          cd app && xcodegen
+          bash app/Scripts/xcodegen.sh
       - name: Write the API key
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
