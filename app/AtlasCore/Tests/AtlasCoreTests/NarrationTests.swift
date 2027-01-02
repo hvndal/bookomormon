@@ -24,6 +24,16 @@ final class NarrationTests: XCTestCase {
         XCTAssertEqual(NarrationSection.all[0].url.lastPathComponent, "bookofmormon_01_smith_64kb.mp3")
     }
 
+    func testSearchExcerptKeepsTheMatchInView() {
+        let long = Verse(book: "Alma", chapter: 1, verse: 1,
+                         text: String(repeating: "and it came to pass that ", count: 6) + "they had Faith in him.")
+        let excerpt = long.excerpt(for: "faith")
+        XCTAssertTrue(excerpt.hasPrefix("…"))
+        XCTAssertLessThan(excerpt.distance(from: excerpt.startIndex, to: excerpt.range(of: "Faith")!.lowerBound), 60)
+        let short = Verse(book: "Jacob", chapter: 6, verse: 12, text: "O be wise; what can I say more?")
+        XCTAssertEqual(short.excerpt(for: "wise"), short.text)
+    }
+
     func testOfficialLinksFollowTheAppLanguage() {
         XCTAssertEqual(GospelLibrary.language(for: "zh-Hans"), "zhs")
         XCTAssertEqual(GospelLibrary.language(for: "zh-Hant"), "zho")

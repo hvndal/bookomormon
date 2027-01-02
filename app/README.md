@@ -34,6 +34,10 @@ Latvian, Lithuanian, Albanian or Serbian, so those are not included.
 `nephiteatlas://` followed by `journey`, `chronological`, `atlas`, `place/<id>`, `read`, `card`, `search`,
 `listen`, `gallery` or `event/<id>`. The custom product pages use these. Locked content shows the paywall.
 
+## Widget
+A different short verse each day (26 in rotation) over a painting, read from the bundled text.
+`Scripts/check_refs.py` confirms every verse the app quotes exists in that text; run it after changing editions.
+
 ## Store pictures
 The "iOS build and screenshots" workflow takes the screenshots and renders everything into its
 `store-assets` download. To render on your own machine:

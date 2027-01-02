@@ -36,7 +36,8 @@ internal testing only. Do not invite outside testers until a checked edition is 
 2. Run "Upload store listing" with that run's number and type `upload`. It fills the draft version's
    text and screenshots through the API. It does not submit anything.
 3. By hand in App Store Connect: header, search and universal images; custom product pages
-   (`custom-pages/pages.md`); purchase names, descriptions and images; prices (`store/pricing.md`).
+   (`custom-pages/pages.md`); purchase names and descriptions (`store/in-app-purchases.md`), their images;
+   prices (`store/pricing.md`).
 4. **Privacy Policy URL:** App Store Connect needs one. `docs/privacy.md` is ready; paste its GitHub
    address, or host it anywhere else.
 5. **Leave mainland China off** under Pricing and Availability. Apple says apps with religious content

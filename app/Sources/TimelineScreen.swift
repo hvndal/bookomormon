@@ -133,6 +133,14 @@ struct EventDetail: View {
                 Text(event.localYear).font(.caption.weight(.semibold)).foregroundStyle(Theme.copper)
                 Text(LocalizedStringKey(event.title)).font(Theme.title(28)).foregroundStyle(Theme.heading)
                 Ornament(width: 160)
+                if let verse = model.scripture.verse(event.keyReference) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: "“\(verse.text)”").font(Theme.body).italic().lineSpacing(5)
+                        Text(verbatim: verse.reference).font(.caption.weight(.semibold)).foregroundStyle(Theme.gold)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, .leftToRight)
+                }
                 if let note = event.flashbackNote {
                     Label("Why the jump", systemImage: "arrow.uturn.backward").font(.headline)
                     Text(LocalizedStringKey(note)).font(Theme.body)

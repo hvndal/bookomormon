@@ -32,8 +32,10 @@ struct VerseCard: View {
                 Spacer()
                 Image("ornament").renderingMode(.template).resizable().scaledToFit()
                     .frame(width: 96)
-                Text(AppConfig.name.uppercased())
-                    .font(.system(size: 11, weight: .semibold, design: .serif)).tracking(3)
+                // Letter spacing would pull apart joined scripts such as Arabic and Devanagari.
+                Text(AppConfig.name.localizedUppercase)
+                    .font(.system(size: 11, weight: .semibold, design: .serif))
+                    .tracking(AppConfig.name.unicodeScalars.allSatisfy { $0.value < 0x530 } ? 3 : 0)
             }
             .foregroundStyle(.white.opacity(0.9))
             .padding(.bottom, 14)

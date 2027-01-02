@@ -154,7 +154,7 @@ const phone = (folder, name, x, y, w, tilt = 0) =>
   `<div class="phone" style="left:${x - w / 2}px;top:${y}px;width:${w}px;padding:${w * 0.02}px;transform:rotate(${tilt}deg)"><img src="${shot(folder, name)}"></div>`;
 const heading = (left, caption) =>
   `<div class="fit abs" data-fit style="left:${left + 80}px;top:80px;width:${W - 160}px;height:500px">
-     <h1 style="font-size:104px">${caption.headline}</h1><p style="font-size:54px;margin-top:26px">${caption.sub}</p>
+     <h1 style="font-size:124px">${caption.headline}</h1><p style="font-size:60px;margin-top:26px">${caption.sub}</p>
    </div><img class="abs" src="${ornament}" style="left:${left + W / 2 - 230}px;top:566px;width:460px">`;
 
 // [screen, slide, x within the slide, y, width, tilt]

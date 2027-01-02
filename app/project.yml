@@ -65,6 +65,12 @@ targets:
       - Widget
       - Shared
       - Resources/Localization
+    preBuildScripts:
+      - name: Copy text
+        basedOnDependencyAnalysis: false
+        script: |
+          mkdir -p "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+          cp "$SRCROOT/Resources/scripture.tsv" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/scripture.tsv"
     dependencies:
       - package: AtlasCore
     info:

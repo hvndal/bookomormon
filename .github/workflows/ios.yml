@@ -20,6 +20,7 @@ jobs:
       - name: Generate preview text and project
         run: |
           python3 app/Scripts/import_text.py
+          python3 app/Scripts/check_refs.py
           brew install xcodegen
           cd app && xcodegen
       - name: Build for simulator

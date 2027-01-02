@@ -295,31 +295,35 @@ struct PlayerScreen: View {
                     .font(Theme.title(24)).foregroundStyle(Theme.heading)
                     .multilineTextAlignment(.center)
                 Ornament(width: 160)
-                Slider(value: Binding(get: { scrub ?? player.elapsed }, set: { scrub = $0 }),
-                       in: 0...max(player.duration, 1)) { editing in
-                    if !editing, let target = scrub {
-                        player.seek(to: target)
-                        scrub = nil
+                // Playback controls are not mirrored in right-to-left languages.
+                VStack(spacing: 16) {
+                    Slider(value: Binding(get: { scrub ?? player.elapsed }, set: { scrub = $0 }),
+                           in: 0...max(player.duration, 1)) { editing in
+                        if !editing, let target = scrub {
+                            player.seek(to: target)
+                            scrub = nil
+                        }
+                    }
+                    HStack {
+                        Text(clock(scrub ?? player.elapsed))
+                        Spacer()
+                        Text(clock(player.duration))
+                    }
+                    .font(.caption.monospacedDigit()).foregroundStyle(Theme.muted)
+                    HStack(spacing: 30) {
+                        control("backward.end.fill", "Previous part") { player.move(-1) }
+                        control("gobackward.15", "Back 15 seconds") { player.skip(-15) }
+                        Button { player.toggle() } label: {
+                            Image(systemName: player.isPlaying || player.isLoading ? "pause.circle.fill" : "play.circle.fill")
+                                .font(.system(size: 68)).foregroundStyle(Theme.gold)
+                                .contentTransition(.symbolEffect(.replace))
+                        }
+                        .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
+                        control("goforward.15", "Forward 15 seconds") { player.skip(15) }
+                        control("forward.end.fill", "Next part") { player.move(1) }
                     }
                 }
-                HStack {
-                    Text(clock(scrub ?? player.elapsed))
-                    Spacer()
-                    Text(clock(player.duration))
-                }
-                .font(.caption.monospacedDigit()).foregroundStyle(Theme.muted)
-                HStack(spacing: 30) {
-                    control("backward.end.fill", "Previous part") { player.move(-1) }
-                    control("gobackward.15", "Back 15 seconds") { player.skip(-15) }
-                    Button { player.toggle() } label: {
-                        Image(systemName: player.isPlaying || player.isLoading ? "pause.circle.fill" : "play.circle.fill")
-                            .font(.system(size: 68)).foregroundStyle(Theme.gold)
-                            .contentTransition(.symbolEffect(.replace))
-                    }
-                    .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
-                    control("goforward.15", "Forward 15 seconds") { player.skip(15) }
-                    control("forward.end.fill", "Next part") { player.move(1) }
-                }
+                .environment(\.layoutDirection, .leftToRight)
                 Picker("Speed", selection: Binding(get: { player.rate }, set: { player.rate = $0 })) {
                     ForEach([Float(0.75), 1, 1.25, 1.5], id: \.self) { Text("\($0.formatted())×").tag($0) }
                 }

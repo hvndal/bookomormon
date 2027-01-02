@@ -7,9 +7,9 @@ struct Showcase: View {
         switch Shot.name {
         case "widget":
             VStack(spacing: 24) {
-                widget(small: false).frame(width: 364, height: 170)
+                widget(small: false, width: 364)
                 HStack(spacing: 24) {
-                    widget(small: true).frame(width: 170, height: 170)
+                    widget(small: true, width: 170)
                     Spacer()
                 }
                 .frame(width: 364)
@@ -25,10 +25,12 @@ struct Showcase: View {
         }
     }
 
-    private func widget(small: Bool) -> some View {
+    private func widget(small: Bool, width: CGFloat) -> some View {
         VerseOfDayContent(entry: .forDay(.now), small: small)
             .padding(16)
-            .background(Theme.background, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .frame(width: width, height: 170)
+            .background { VerseOfDayBackground() }
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 
     static var isNeeded: Bool { ["widget", "paywall", "tipjar"].contains(Shot.name) }

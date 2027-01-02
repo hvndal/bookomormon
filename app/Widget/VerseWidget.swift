@@ -22,8 +22,13 @@ struct VerseWidgetView: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        VerseOfDayContent(entry: entry, small: family == .systemSmall)
-            .containerBackground(Theme.background, for: .widget)
+        if family == .accessoryRectangular {
+            VerseOfDayContent(entry: entry, small: true, onPainting: false)
+                .containerBackground(.clear, for: .widget)
+        } else {
+            VerseOfDayContent(entry: entry, small: family == .systemSmall)
+                .containerBackground(for: .widget) { VerseOfDayBackground() }
+        }
     }
 }
 

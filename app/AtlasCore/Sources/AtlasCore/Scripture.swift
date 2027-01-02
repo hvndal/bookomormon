@@ -9,6 +9,17 @@ public struct Verse: Identifiable, Hashable, Sendable {
     public var id: String { "\(book) \(chapter):\(verse)" }
     public var reference: String { id }
 
+    /// The text from a little before the first word searched for, so the match is on screen.
+    public func excerpt(for query: String, lead: Int = 50) -> String {
+        guard let word = query.split(separator: " ").first,
+              let match = text.range(of: word, options: [.caseInsensitive, .diacriticInsensitive]),
+              text.distance(from: text.startIndex, to: match.lowerBound) > lead else { return text }
+        var start = text.index(match.lowerBound, offsetBy: -lead)
+        // Begin at a whole word.
+        if let space = text[start..<match.lowerBound].firstIndex(of: " ") { start = text.index(after: space) }
+        return "…" + text[start...]
+    }
+
     public init(book: String, chapter: Int, verse: Int, text: String) {
         self.book = book
         self.chapter = chapter

@@ -34,7 +34,7 @@ struct ReaderScreen: View {
                         NavigationLink(value: ChapterRef(book: verse.book, chapter: verse.chapter)) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(verse.reference).font(.caption.weight(.semibold)).foregroundStyle(Theme.gold)
-                                Text(verse.text).font(.system(.body, design: .serif)).lineLimit(4)
+                                Text(highlighted(verse.excerpt(for: query))).font(.system(.body, design: .serif)).lineLimit(4)
                             }
                             // The scripture text is English, so it reads left to right everywhere.
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -49,6 +49,23 @@ struct ReaderScreen: View {
             .searchable(text: $model.searchQuery, isPresented: $model.searching, prompt: "Search every verse")
             .navigationDestination(for: ChapterRef.self) { ChapterView(ref: $0) }
         }
+    }
+}
+
+extension ReaderScreen {
+    /// The words searched for, picked out in gold.
+    fileprivate func highlighted(_ text: String) -> AttributedString {
+        var result = AttributedString(text)
+        for word in query.split(separator: " ") {
+            var from = result.startIndex
+            while from < result.endIndex,
+                  let match = result[from...].range(of: word, options: [.caseInsensitive, .diacriticInsensitive]) {
+                result[match].foregroundColor = Theme.gold
+                result[match].font = .system(.body, design: .serif).bold()
+                from = match.upperBound
+            }
+        }
+        return result
     }
 }
 
@@ -72,13 +89,14 @@ struct ChapterView: View {
                     Text("Preview text. The edition has not been checked yet.")
                         .font(.caption).foregroundStyle(Theme.copper)
                 }
-                Text("\(ref.book) \(ref.chapter)")
+                // Numbers stay as the English text writes them.
+                Text("\(ref.book) \(String(ref.chapter))")
                     .font(Theme.title(28)).foregroundStyle(Theme.heading)
                     .frame(maxWidth: .infinity)
                 Ornament(width: 170).padding(.bottom, 4)
                 chapterActions
                 ForEach(model.scripture.verses(book: ref.book, chapter: ref.chapter)) { verse in
-                    Text("\(verse.verse)  \(verse.text)")
+                    Text("\(String(verse.verse))  \(verse.text)")
                         .font(.system(size: textSize, design: .serif))
                         .lineSpacing(6)
                         // The scripture text is English, so it reads left to right everywhere.
@@ -98,7 +116,7 @@ struct ChapterView: View {
             .foregroundStyle(Theme.text)
         }
         .background(Theme.background)
-        .navigationTitle("\(ref.book) \(ref.chapter)")
+        .navigationTitle("\(ref.book) \(String(ref.chapter))")
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: model.wantsCard, initial: true) { _, wanted in
             guard wanted else { return }
