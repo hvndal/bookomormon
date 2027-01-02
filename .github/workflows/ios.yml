@@ -93,14 +93,15 @@ jobs:
           limit 600 xcrun simctl install "$device" Atlas.app
           : > problems
           size() { stat -f%z "$1" 2>/dev/null || echo 0; }
-          clean() {
-            sips -s format bmp "$1" --out /tmp/shot.bmp >/dev/null 2>&1 && python3 app/Scripts/black_blocks.py /tmp/shot.bmp
+          # No black blocks, and a map that has finished drawing.
+          fit() {
+            sips -s format bmp "$1" --out /tmp/shot.bmp >/dev/null 2>&1 && python3 app/Scripts/check_shot.py /tmp/shot.bmp "$2"
           }
           shoot() {
             name=$1; shift
             file="shots/$lang/$name.png"
             rm -f "$file"
-            # Up to three launches: now and then the simulator freezes, or draws black blocks over a screen.
+            # Up to three launches: now and then the simulator freezes, stalls, or draws black blocks.
             for launch in 1 2 3; do
               stuck=
               limit 60 xcrun simctl terminate "$device" $app 2>/dev/null || true
@@ -119,11 +120,11 @@ jobs:
                 sleep 5
               done
               if [ -n "$stuck" ]; then restart; continue; fi
-              clean "$file" && break
-              echo "::warning::$lang/$name had black blocks on launch $launch"
+              fit "$file" "$name" && break
+              echo "::warning::$lang/$name was not fit to use on launch $launch"
             done
             [ "$(size "$file")" -gt 100000 ] || echo "$lang/$name is blank" >> problems
-            clean "$file" || echo "$lang/$name has black blocks" >> problems
+            fit "$file" "$name" || echo "$lang/$name has black blocks or a half-drawn map" >> problems
             # A crash leaves the home screen behind, which would pass as a picture.
             # The bracket keeps the widget's own process from counting as the app.
             # Listed into a file: a frozen command could otherwise hold a pipe open.
