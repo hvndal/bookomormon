@@ -149,11 +149,15 @@ struct PlaceSheet: View {
                 Text(LocalizedStringKey(place.name)).font(Theme.title(26)).foregroundStyle(Theme.heading)
                 Text(LocalizedStringKey(place.summary)).font(Theme.body)
                 ForEach(Timeline.events.filter { $0.placeID == place.id }) { event in
-                    Button("\(localized(event.title)) · \(event.chapterLabel)") {
+                    Button {
                         dismiss()
                         model.open(ChapterRef(book: event.book, chapter: event.chapter))
+                    } label: {
+                        // The dot stays with the title when a long row wraps, and wrapped lines align left.
+                        Text(verbatim: "\(localized(event.title))\u{00A0}· \(event.chapterLabel)")
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .multilineTextAlignment(.leading)
                 }
                 Text("Placement follows the descriptions in the text, chiefly Alma 22:27–34.")
                     .font(.caption).foregroundStyle(Theme.muted)

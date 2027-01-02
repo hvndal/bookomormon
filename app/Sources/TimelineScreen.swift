@@ -160,6 +160,8 @@ struct EventDetail: View {
         }
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
+        // The tab bar would cover the Read button when a long title pushes it down.
+        .toolbar(.hidden, for: .tabBar)
     }
 }
 

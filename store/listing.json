@@ -318,7 +318,7 @@
     "keywords": []
    },
    "hymns": {
-    "headline": "Hymns, Choir and Talks",
+    "headline": "Hymns, Choir and Songbook",
     "sub": "Official pages in an in-app browser",
     "promo": "Jump from the Listen & Read tab to official pages for hymns, the choir and conference talks. Nephite Atlas hosts none of it.",
     "keywords": [
@@ -832,7 +832,7 @@
    },
    {
     "headline": "Orden del libro o de los hechos",
-    "sub": "Marca cuándo el relato vuelve atrás"
+    "sub": "Cambia de orden con un toque"
    },
    {
     "headline": "Recorre sus tierras",
@@ -1048,7 +1048,7 @@
    },
    {
     "headline": "Según el texto o según ocurrió",
-    "sub": "Alterna y detecta los saltos al pasado"
+    "sub": "Cambia de un orden a otro con un toque"
    },
    {
     "headline": "Camina por aquellas tierras",
@@ -1265,7 +1265,7 @@
    },
    {
     "headline": "Ordem do livro ou dos fatos",
-    "sub": "Veja quando o relato volta no tempo"
+    "sub": "Troque de ordem com um toque"
    },
    {
     "headline": "Percorra essas terras",
@@ -1480,7 +1480,7 @@
    },
    {
     "headline": "Como se lê ou como aconteceu",
-    "sub": "Alterne e detete os recuos no tempo"
+    "sub": "Mude de ordem com um só toque"
    },
    {
     "headline": "Caminhe por aquelas paragens",
@@ -1699,7 +1699,7 @@
    },
    {
     "headline": "Ordre du livre ou ordre des faits",
-    "sub": "Les retours en arrière sont signalés"
+    "sub": "Passez de l’un à l’autre d’un geste"
    },
    {
     "headline": "Parcourez le pays",
@@ -2127,7 +2127,7 @@
    },
    {
     "headline": "Wie im Buch oder wie es geschah",
-    "sub": "Rückblenden sind klar gekennzeichnet"
+    "sub": "Mit einem Tipp umschalten"
    },
    {
     "headline": "Das Land erkunden",
@@ -2343,7 +2343,7 @@
    },
    {
     "headline": "Ordine del libro o come avvenne",
-    "sub": "Le note segnalano i salti indietro"
+    "sub": "Passa dall’uno all’altro con un tocco"
    },
    {
     "headline": "Percorri quelle terre",
@@ -2562,7 +2562,7 @@
    },
    {
     "headline": "Boekvolgorde of zoals het gebeurde",
-    "sub": "Eén schakelaar, met notities bij terugblikken"
+    "sub": "Wissel met één tik van volgorde"
    },
    {
     "headline": "Loop door het land",
@@ -2780,7 +2780,7 @@
    },
    {
     "headline": "Bokens ordning eller händelsernas",
-    "sub": "Tillbakablickar markeras tydligt"
+    "sub": "Byt ordning med ett tryck"
    },
    {
     "headline": "Vandra genom landet",
@@ -2998,7 +2998,7 @@
    },
    {
     "headline": "Bogens eller tidens rækkefølge",
-    "sub": "Tilbageblik er tydeligt markeret"
+    "sub": "Skift rækkefølge med ét tryk"
    },
    {
     "headline": "Gå gennem landet",
@@ -3218,7 +3218,7 @@
    },
    {
     "headline": "Bokens eller tidens rekkefølge",
-    "sub": "Tilbakeblikk er tydelig merket"
+    "sub": "Bytt rekkefølge med ett trykk"
    },
    {
     "headline": "Vandre gjennom landet",
@@ -3438,7 +3438,7 @@
    },
    {
     "headline": "Kirjan vai tapahtumien järjestys",
-    "sub": "Yksi kytkin, takaumat merkittyinä"
+    "sub": "Vaihda järjestystä yhdellä napautuksella"
    },
    {
     "headline": "Kulje maan halki",
@@ -3655,7 +3655,7 @@
    },
    {
     "headline": "Jak w księdze lub chronologicznie",
-    "sub": "Powroty do przeszłości są oznaczone"
+    "sub": "Zmień kolejność jednym stuknięciem"
    },
    {
     "headline": "Przemierz tę krainę",
@@ -3874,7 +3874,7 @@
    },
    {
     "headline": "Podle knihy, nebo chronologicky",
-    "sub": "Návraty v čase jsou vyznačené"
+    "sub": "Pořadí přepnete jedním klepnutím"
    },
    {
     "headline": "Projděte tu zemi",
@@ -4097,7 +4097,7 @@
    },
    {
     "headline": "Podľa knihy, alebo chronologicky",
-    "sub": "Návraty v čase sú vyznačené"
+    "sub": "Poradie prepnete jedným ťuknutím"
    },
    {
     "headline": "Prejdite tou krajinou",
@@ -4318,7 +4318,7 @@
    },
    {
     "headline": "Po knjigi ali kot se je zgodilo",
-    "sub": "Vrnitve v preteklost so označene"
+    "sub": "Vrstni red zamenjate z enim dotikom"
    },
    {
     "headline": "Prehodite deželo",
@@ -4539,7 +4539,7 @@
    },
    {
     "headline": "Po knjizi ili kako se dogodilo",
-    "sub": "Povratci u prošlost su označeni"
+    "sub": "Promijenite redoslijed jednim dodirom"
    },
    {
     "headline": "Prođite tom zemljom",
@@ -4760,7 +4760,7 @@
    },
    {
     "headline": "Könyv szerint vagy időrendben",
-    "sub": "Egy kapcsoló, visszaugrást jelző jegyzetekkel"
+    "sub": "Egy koppintással válthat sorrendet"
    },
    {
     "headline": "Járd be a vidéket",
@@ -4973,7 +4973,7 @@
    },
    {
     "headline": "Ordinea din carte sau cronologică",
-    "sub": "Un comutator, cu note la întoarcerile în timp"
+    "sub": "Schimbă ordinea dintr-o atingere"
    },
    {
     "headline": "Străbate ținutul",
@@ -5189,7 +5189,7 @@
    },
    {
     "headline": "Σειρά βιβλίου ή σειρά γεγονότων",
-    "sub": "Ένας διακόπτης, με σημειώσεις στις αναδρομές"
+    "sub": "Αλλάξτε σειρά με ένα άγγιγμα"
    },
    {
     "headline": "Περιηγηθείτε στη χώρα",
@@ -5403,7 +5403,7 @@
    },
    {
     "headline": "Как в книге или как всё было",
-    "sub": "Отмечено, где рассказ уходит в прошлое"
+    "sub": "Порядок меняется одним касанием"
    },
    {
     "headline": "Пройдите по этой земле",
@@ -5618,7 +5618,7 @@
    },
    {
     "headline": "Як у книзі чи як усе було",
-    "sub": "Позначено, де розповідь повертається в минуле"
+    "sub": "Порядок змінюється одним дотиком"
    },
    {
     "headline": "Пройдіть цією землею",
@@ -5834,7 +5834,7 @@
    },
    {
     "headline": "Kitap sırası mı, olay sırası mı?",
-    "sub": "Tek düğme, geriye dönüş notlarıyla"
+    "sub": "Tek dokunuşla sırayı değiştirin"
    },
    {
     "headline": "Diyarı gezin",
@@ -6047,7 +6047,7 @@
    },
    {
     "headline": "ترتيب الكتاب أم الترتيب الزمني؟",
-    "sub": "ملاحظات توضّح العودة إلى الماضي"
+    "sub": "بدّل بين الترتيبين بلمسة واحدة"
    },
    {
     "headline": "تجوّل في تلك الأرض",
@@ -6267,7 +6267,7 @@
    },
    {
     "headline": "पुस्तक का क्रम या घटनाओं का क्रम",
-    "sub": "जहां कथा पीछे लौटती है, वहां नोट"
+    "sub": "एक टैप में क्रम बदलें"
    },
    {
     "headline": "उस धरती पर घूमें",
@@ -7802,7 +7802,7 @@
    },
    {
     "headline": "照書讀，或按發生順序",
-    "sub": "一鍵切換，插敘附有說明"
+    "sub": "輕點一下即可切換順序"
    },
    {
     "headline": "走一趟那片土地",
@@ -8033,7 +8033,7 @@
    },
    {
     "headline": "书中次序，还是发生次序",
-    "sub": "轻点即换，倒叙处有提示"
+    "sub": "轻点一下即可切换顺序"
    },
    {
     "headline": "到那片土地上看看",

@@ -31,6 +31,19 @@ const CJK = { ja: 'JP', ko: 'KR', 'zh-Hant': 'TC', 'zh-Hans': 'SC' };
 const NOTO = { vi: 'Noto Serif', ru: 'Noto Serif', uk: 'Noto Serif', el: 'Noto Serif', ar: 'Noto Naskh Arabic',
   hi: 'Noto Serif Devanagari', th: 'Noto Serif Thai', ja: 'Noto Serif CJK JP', ko: 'Noto Serif CJK KR',
   'zh-Hant': 'Noto Serif CJK TC', 'zh-Hans': 'Noto Serif CJK SC' };
+// Words a browser would otherwise split across two lines.
+const KEEP = { th: ['คณะนักร้อง', 'กลางวัน', 'ข้อพระคัมภีร์'], 'zh-Hans': ['经节'], hi: ['हिन्दी में'],
+  vi: ['thánh thư', 'ca đoàn', 'chính thức'] };
+function typeset(text, lang) {
+  let s = text.replace(/ —/g, '\u00a0—') // a dash stays with the words before it
+    .replace(/(\p{L})-(?=\p{L})/gu, '$1-\u2060'); // and a hyphenated word stays whole
+  if (lang.startsWith('fr')) s = s.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+  for (const words of KEEP[lang] || []) s = s.split(words).join(`<span style="white-space:nowrap">${words}</span>`);
+  return s;
+}
+// Cinzel draws the Croatian đ as a D with a loose bar; its ð is the correctly crossed letter.
+const title = (text, lang) => typeset(NOTO[lang] ? text : text.replace(/đ/g, 'ð').replace(/Đ/g, 'Ð'), lang);
+
 // These pages get their own first picture even where no keyword points at them.
 const ALWAYS_PAGES = ['en-US', 'es-MX', 'pt-BR', 'de-DE', 'fr-FR', 'ja', 'ko'];
 
@@ -152,9 +165,9 @@ const PAINTING = { timeline: 'dawn', chronological: 'voyage', atlas: 'valley', p
 const shot = (folder, name) => cached(`${folder}/${name}`, () => uri(path.join(shotsDir, folder, `${name}.png`), 'image/png'));
 const phone = (folder, name, x, y, w, tilt = 0) =>
   `<div class="phone" style="left:${x - w / 2}px;top:${y}px;width:${w}px;padding:${w * 0.02}px;transform:rotate(${tilt}deg)"><img src="${shot(folder, name)}"></div>`;
-const heading = (left, caption) =>
+const heading = (left, caption, lang) =>
   `<div class="fit abs" data-fit style="left:${left + 80}px;top:80px;width:${W - 160}px;height:500px">
-     <h1 style="font-size:124px">${caption.headline}</h1><p style="font-size:60px;margin-top:26px">${caption.sub}</p>
+     <h1 style="font-size:124px">${title(caption.headline, lang)}</h1><p style="font-size:60px;margin-top:26px">${typeset(caption.sub, lang)}</p>
    </div><img class="abs" src="${ornament}" style="left:${left + W / 2 - 230}px;top:566px;width:460px">`;
 
 // [screen, slide, x within the slide, y, width, tilt]
@@ -172,20 +185,20 @@ const SHADES = [0, 0, 0, 0, 0, 0, 0.55];
 // In right-to-left languages the store shows the first picture on the right, so the nave is mirrored.
 const column_ = (slide, rtl) => rtl ? 6 - slide : slide;
 
-function screenshots(folder, copy, rtl) {
+function screenshots(folder, copy, rtl, lang) {
   const order = rtl ? [...SLIDES].reverse() : SLIDES, shades = rtl ? [...SHADES].reverse() : SHADES;
   const back = nave(7 * W, H, { bay: W, apex: 660, spring: 1220, floor: 2590, paintings: order, shades });
   const phones = PHONES.map(([name, slide, x, y, w, tilt]) =>
     phone(folder, name, column_(slide, rtl) * W + (rtl ? W - x : x), y, w, rtl ? -tilt : tilt)).join('');
-  const heads = copy.captions.map((c, i) => heading(column_(i, rtl) * W, c)).join('');
+  const heads = copy.captions.map((c, i) => heading(column_(i, rtl) * W, c, lang)).join('');
   return back + phones + heads;
 }
 
 // The first picture of a custom product page. It uses the same columns, so it joins any other slide.
-function hero(folder, page, text) {
+function hero(folder, page, text, lang) {
   const shade = page.screen === 'night' ? 0.55 : 0;
   return nave(W, H, { bay: W, apex: 660, spring: 1220, floor: 2590, paintings: [PAINTING[page.screen]], shades: [shade] }) +
-    phone(folder, page.screen, W / 2, 1070, 830) + heading(0, text);
+    phone(folder, page.screen, W / 2, 1070, 830) + heading(0, text, lang);
 }
 
 // Wide pictures without words, so one file serves every language.
@@ -194,17 +207,20 @@ const header = (w, h) => nave(w, h, { bay: w / 5, apex: 170, spring: 640, floor:
 const universal = (w, h) => nave(w, h, { bay: w / 5, apex: 500, spring: 1250, floor: 2560, inset: 130,
   paintings: ['voyage', 'dawn', 'tree', 'hall', 'plates'] });
 
-function search(folder, copy) {
+// Where the line under the search picture promises narration, the third phone shows the player.
+const HEARD = ['en-US', 'en-GB', 'es-ES', 'pt-PT', 'fr-FR', 'hu', 'ro', 'el', 'tr', 'id', 'ms', 'th'];
+
+function search(folder, copy, lang) {
   const w = 3840, h = 2560;
   return nave(w, h, { bay: w / 3, apex: 120, spring: 760, floor: 2300, paintings: ['voyage', 'dawn', 'tree'] }) +
     `<div class="abs" style="left:950px;top:760px;width:1940px;height:420px;background:radial-gradient(closest-side,rgba(251,248,241,.97) 55%,rgba(251,248,241,0))"></div>` +
     `<div class="fit abs" data-fit style="left:1100px;top:780px;width:1640px;height:390px">
-       <h1 style="font-size:160px">${copy.searchTitle}</h1><p style="font-size:78px;margin-top:18px">${copy.searchLine}</p></div>` +
-    phone(folder, 'timeline', 1300, 1330, 520, -6) + phone(folder, 'atlas', 1920, 1220, 560) + phone(folder, 'card', 2540, 1330, 520, 6);
+       <h1 style="font-size:160px">${title(copy.searchTitle, lang)}</h1><p style="font-size:78px;margin-top:18px">${typeset(copy.searchLine, lang)}</p></div>` +
+    phone(folder, 'timeline', 1300, 1330, 520, -6) + phone(folder, 'atlas', 1920, 1220, 560) + phone(folder, HEARD.includes(copy.locale) ? 'player' : 'card', 2540, 1330, 520, 6);
 }
 
 // Square pictures for purchases featured on the store page. No words, no screenshots.
-const casserole = `<g transform="translate(512 640)" stroke="#7a5a1c" stroke-width="14" stroke-linejoin="round">
+const casserole = `<g transform="translate(512 560) scale(.85)" stroke="#7a5a1c" stroke-width="14" stroke-linejoin="round">
   ${[-110, 0, 110].map(x => `<path d="M${x} -235c-34 -36 34 -60 0 -104" fill="none" stroke="#FFF6DC" stroke-linecap="round" stroke-width="16"/>`).join('')}
   <path d="M-250 -60h500c0 130-60 190-250 190s-250-60-250-190z" fill="#C9A24E"/>
   <path d="M-250 -40h-70a36 36 0 0 0 0 72h84M250 -40h70a36 36 0 0 1 0 72h-84" fill="none"/>
@@ -286,9 +302,9 @@ const PROMOS = { 'unlock.full': promo('plates'), 'tip.casserole': promo('dawn', 
     const meta = { name: copy.name, subtitle: copy.subtitle, keywords: copy.keywords, promotional_text: copy.promo, description: copy.description };
     for (const [file, text] of Object.entries(meta)) write(`fastlane/metadata/${upload}/${file}.txt`, text);
 
-    await render(copy.locale, lang, screenshots(folder, copy, rtl), 7 * W, H,
+    await render(copy.locale, lang, screenshots(folder, copy, rtl, lang), 7 * W, H,
       copy.captions.map((_, i) => [`fastlane/screenshots/${upload}/0${i + 1}.jpg`, { x: column_(i, rtl) * W, y: 0, width: W, height: H }]));
-    await render(copy.locale, lang, search(folder, copy), 3840, 2560, [[`search-results/${copy.locale}.jpg`, full(3840, 2560)]]);
+    await render(copy.locale, lang, search(folder, copy, lang), 3840, 2560, [[`search-results/${copy.locale}.jpg`, full(3840, 2560)]]);
 
     for (const page of pages) {
       const text = copy.pages && copy.pages[page.id];
@@ -296,7 +312,7 @@ const PROMOS = { 'unlock.full': promo('plates'), 'tip.casserole': promo('dawn', 
       const keywords = text.keywords || [];
       const own = keywords.length || ALWAYS_PAGES.includes(copy.locale);
       if (own) {
-        await render(`${page.id}/${copy.locale}`, lang, hero(folder, page, text), W, H,
+        await render(`${page.id}/${copy.locale}`, lang, hero(folder, page, text, lang), W, H,
           [[`custom-pages/${page.id}/${copy.locale}.jpg`, full(W, H)]]);
       }
       pageNotes[page.id].push(`| ${copy.locale} | ${keywords.join(', ')} | ${text.headline} | ${text.sub} | ${text.promo} | ${own ? 'own' : 'default set'} |`);

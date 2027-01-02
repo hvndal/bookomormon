@@ -83,11 +83,16 @@ jobs:
             xcrun simctl terminate "$device" $app 2>/dev/null || true
             xcrun simctl launch "$device" $app -AppleLanguages "($lang)" -AppleLocale "$region" "$@" >/dev/null || true
             sleep 12
-            # A slow simulator can still be showing a blank window, which saves as a very small file.
-            for try in 1 2 3 4 5 6 7 8; do
+            # A slow simulator can still be showing a blank window (a very small file) or a half-drawn
+            # screen, so wait until two pictures in a row come out about the same size.
+            previous=0
+            for try in 1 2 3 4 5 6 7 8 9 10; do
               xcrun simctl io "$device" screenshot "$file" >/dev/null || true
-              [ "$(size "$file")" -gt 100000 ] && break
-              sleep 6
+              now=$(size "$file")
+              change=$((now > previous ? now - previous : previous - now))
+              [ "$now" -gt 100000 ] && [ $((change * 200)) -lt "$now" ] && break
+              previous=$now
+              sleep 5
             done
             [ "$(size "$file")" -gt 100000 ] || echo "$lang/$name is blank" >> problems
             # A crash leaves the home screen behind, which would pass as a picture.
