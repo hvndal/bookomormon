@@ -60,6 +60,7 @@ jobs:
           - { shard: 4, langs: "ru uk tr ar hi id ms" }
           - { shard: 5, langs: "th vi ja ko zh-Hant zh-Hans" }
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: app
@@ -77,24 +78,33 @@ jobs:
           xcrun simctl install "$device" Atlas.app
           : > problems
           size() { stat -f%z "$1" 2>/dev/null || echo 0; }
+          clean() {
+            sips -s format bmp "$1" --out /tmp/shot.bmp >/dev/null 2>&1 && python3 app/Scripts/black_blocks.py /tmp/shot.bmp
+          }
           shoot() {
             name=$1; shift
             file="shots/$lang/$name.png"
-            xcrun simctl terminate "$device" $app 2>/dev/null || true
-            xcrun simctl launch "$device" $app -AppleLanguages "($lang)" -AppleLocale "$region" "$@" >/dev/null || true
-            sleep 12
-            # A slow simulator can still be showing a blank window (a very small file) or a half-drawn
-            # screen, so wait until two pictures in a row come out about the same size.
-            previous=0
-            for try in 1 2 3 4 5 6 7 8 9 10; do
-              xcrun simctl io "$device" screenshot "$file" >/dev/null || true
-              now=$(size "$file")
-              change=$((now > previous ? now - previous : previous - now))
-              [ "$now" -gt 100000 ] && [ $((change * 200)) -lt "$now" ] && break
-              previous=$now
-              sleep 5
+            # Up to three launches: now and then the simulator draws solid black blocks over a screen.
+            for launch in 1 2 3; do
+              xcrun simctl terminate "$device" $app 2>/dev/null || true
+              xcrun simctl launch "$device" $app -AppleLanguages "($lang)" -AppleLocale "$region" "$@" >/dev/null || true
+              sleep 12
+              # A slow simulator can still be showing a blank window (a very small file) or a half-drawn
+              # screen, so wait until two pictures in a row come out about the same size.
+              previous=0
+              for try in 1 2 3 4 5 6 7 8 9 10; do
+                xcrun simctl io "$device" screenshot "$file" >/dev/null || true
+                now=$(size "$file")
+                change=$((now > previous ? now - previous : previous - now))
+                [ "$now" -gt 100000 ] && [ $((change * 200)) -lt "$now" ] && break
+                previous=$now
+                sleep 5
+              done
+              clean "$file" && break
+              echo "::warning::$lang/$name had black blocks on launch $launch"
             done
             [ "$(size "$file")" -gt 100000 ] || echo "$lang/$name is blank" >> problems
+            clean "$file" || echo "$lang/$name has black blocks" >> problems
             # A crash leaves the home screen behind, which would pass as a picture.
             # The bracket keeps the widget's own process from counting as the app.
             xcrun simctl spawn "$device" launchctl list | grep -q "UIKitApplication:$app\[" || echo "$lang/$name: app was not running" >> problems
