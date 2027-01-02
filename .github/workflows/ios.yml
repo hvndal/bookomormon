@@ -49,7 +49,7 @@ jobs:
     needs: build
     if: ${{ !inputs.shots_run }}
     runs-on: macos-26-intel
-    timeout-minutes: 100
+    timeout-minutes: 130
     strategy:
       fail-fast: false
       matrix:
@@ -72,10 +72,25 @@ jobs:
           ditto -x -k Atlas.app.zip .
           device=$(xcrun simctl list devices available | grep -m1 -E "iPhone [0-9]+ Pro Max" | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
           test -n "$device"
-          xcrun simctl boot "$device"
-          xcrun simctl bootstatus "$device" -b
-          xcrun simctl status_bar "$device" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
-          xcrun simctl install "$device" Atlas.app
+          # A simulator command can freeze for good (one did for an hour), so each has a time limit in seconds.
+          limit() {
+            local code=0
+            perl -e 'alarm shift; exec @ARGV' "$@" || code=$?
+            if [ $code = 142 ]; then stuck=1; echo "::warning::timed out: ${*:2}" >&2; fi
+            return $code
+          }
+          start() {
+            limit 300 xcrun simctl boot "$device"
+            limit 600 xcrun simctl bootstatus "$device" -b
+            limit 60 xcrun simctl status_bar "$device" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          }
+          restart() {
+            echo "::warning::restarting the simulator"
+            limit 120 xcrun simctl shutdown "$device" || true
+            start || true
+          }
+          start
+          limit 600 xcrun simctl install "$device" Atlas.app
           : > problems
           size() { stat -f%z "$1" 2>/dev/null || echo 0; }
           clean() {
@@ -84,22 +99,26 @@ jobs:
           shoot() {
             name=$1; shift
             file="shots/$lang/$name.png"
-            # Up to three launches: now and then the simulator draws solid black blocks over a screen.
+            rm -f "$file"
+            # Up to three launches: now and then the simulator freezes, or draws black blocks over a screen.
             for launch in 1 2 3; do
-              xcrun simctl terminate "$device" $app 2>/dev/null || true
-              xcrun simctl launch "$device" $app -AppleLanguages "($lang)" -AppleLocale "$region" "$@" >/dev/null || true
+              stuck=
+              limit 60 xcrun simctl terminate "$device" $app 2>/dev/null || true
+              limit 90 xcrun simctl launch "$device" $app -AppleLanguages "($lang)" -AppleLocale "$region" "$@" >/dev/null || true
               sleep 12
               # A slow simulator can still be showing a blank window (a very small file) or a half-drawn
               # screen, so wait until two pictures in a row come out about the same size.
               previous=0
               for try in 1 2 3 4 5 6 7 8 9 10; do
-                xcrun simctl io "$device" screenshot "$file" >/dev/null || true
+                limit 60 xcrun simctl io "$device" screenshot "$file" >/dev/null || true
+                [ -n "$stuck" ] && break
                 now=$(size "$file")
                 change=$((now > previous ? now - previous : previous - now))
                 [ "$now" -gt 100000 ] && [ $((change * 200)) -lt "$now" ] && break
                 previous=$now
                 sleep 5
               done
+              if [ -n "$stuck" ]; then restart; continue; fi
               clean "$file" && break
               echo "::warning::$lang/$name had black blocks on launch $launch"
             done
@@ -107,7 +126,9 @@ jobs:
             clean "$file" || echo "$lang/$name has black blocks" >> problems
             # A crash leaves the home screen behind, which would pass as a picture.
             # The bracket keeps the widget's own process from counting as the app.
-            xcrun simctl spawn "$device" launchctl list | grep -q "UIKitApplication:$app\[" || echo "$lang/$name: app was not running" >> problems
+            # Listed into a file: a frozen command could otherwise hold a pipe open.
+            limit 60 xcrun simctl spawn "$device" launchctl list > /tmp/running.txt || true
+            grep -q "UIKitApplication:$app\[" /tmp/running.txt || echo "$lang/$name: app was not running" >> problems
           }
           for lang in $LANGS; do
             mkdir -p shots/$lang
