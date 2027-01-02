@@ -87,7 +87,7 @@ const arch = (x0, x1, apex, spring, bottom) => {
   return `M${x0} ${bottom}L${x0} ${spring}Q${x0} ${shoulder} ${mid} ${apex}Q${x1} ${shoulder} ${x1} ${spring}L${x1} ${bottom}Z`;
 };
 
-function windowAt(i, x0, x1, apex, spring, bottom, painting, shade = 0) {
+function windowAt(i, x0, x1, apex, spring, bottom, painting, shade = 0, tracery = true) {
   const d = arch(x0, x1, apex, spring, bottom), w = x1 - x0, mid = (x0 + x1) / 2;
   const sub = apex + w * 0.34, ring = apex + w * 0.23, r = w * 0.085;
   return `<clipPath id="w${i}"><path d="${d}"/></clipPath>
@@ -97,7 +97,7 @@ function windowAt(i, x0, x1, apex, spring, bottom, painting, shade = 0) {
   <image href="${art(painting)}" x="${x0}" y="${apex}" width="${w}" height="${bottom - apex}" preserveAspectRatio="xMidYMid slice" clip-path="url(#w${i})"/>
   <g clip-path="url(#w${i})">
     <rect x="${x0}" y="${apex}" width="${w}" height="${bottom - apex}" fill="#0E1424" opacity="${shade}"/>
-    <g fill="none" stroke="#F8F0DC" stroke-width="11" opacity=".9">
+    <g fill="none" stroke="#F8F0DC" stroke-width="11" opacity=".9"${tracery ? '' : ' display="none"'}>
       <path d="${arch(x0, mid, sub, spring + 60, spring + 60)}"/><path d="${arch(mid, x1, sub, spring + 60, spring + 60)}"/>
       <circle cx="${mid}" cy="${ring}" r="${r}"/>
       ${[0, 1, 2, 3].map(k => `<circle cx="${mid + Math.cos(k * Math.PI / 2) * r * 0.48}" cy="${ring + Math.sin(k * Math.PI / 2) * r * 0.48}" r="${r * 0.4}" stroke-width="7"/>`).join('')}
@@ -119,7 +119,7 @@ function column(x, top, bottom, width) {
 const rosette = (x, y, r) => `<g stroke="#B8933F" stroke-width="5" fill="none"><circle cx="${x}" cy="${y}" r="${r}"/>
   ${Array.from({ length: 8 }, (_, k) => `<ellipse cx="${x}" cy="${y - r * 0.52}" rx="${r * 0.2}" ry="${r * 0.44}" transform="rotate(${k * 45} ${x} ${y})"/>`).join('')}</g>`;
 
-function nave(width, height, { bay, apex, spring, floor, paintings, shades = [], inset = 112 }) {
+function nave(width, height, { bay, apex, spring, floor, paintings, shades = [], inset = 112, tracery = true }) {
   const count = paintings.length;
   let s = `<svg class="abs" style="left:0;top:0;direction:ltr" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -135,7 +135,7 @@ function nave(width, height, { bay, apex, spring, floor, paintings, shades = [],
     for (let x = (row % 2) * 150; x < width; x += 300) s += `<path d="M${x} ${y}v132" stroke="#D8C69A" stroke-width="3" opacity=".35"/>`;
   }
   for (let i = 0; i < count; i++) {
-    s += windowAt(i, i * bay + inset, (i + 1) * bay - inset, apex, spring, floor, paintings[i], shades[i] || 0);
+    s += windowAt(i, i * bay + inset, (i + 1) * bay - inset, apex, spring, floor, paintings[i], shades[i] || 0, tracery);
   }
   // Floor tiles running toward each window.
   s += `<rect y="${floor}" width="${width}" height="${height - floor}" fill="url(#floor)"/>`;
@@ -227,7 +227,8 @@ const casserole = `<g transform="translate(512 560) scale(.85)" stroke="#7a5a1c"
   <path d="M-285 -60c0-66 128-116 285-116s285 50 285 116z" fill="#EBD494"/>
   <circle cy="-196" r="30" fill="#C9A24E"/></g>`;
 function promo(painting, extra = '') {
-  return nave(1024, 1024, { bay: 1024, apex: 90, spring: 430, floor: 880, inset: 150, paintings: [painting] }) +
+  // A drawing in the window replaces its stonework, which would otherwise run into it.
+  return nave(1024, 1024, { bay: 1024, apex: 90, spring: 430, floor: 880, inset: 150, paintings: [painting], tracery: !extra }) +
     (extra ? `<svg class="abs" style="left:0;top:0" width="1024" height="1024">${extra}</svg>` : '');
 }
 const PROMOS = { 'unlock.full': promo('plates'), 'tip.casserole': promo('dawn', casserole),
