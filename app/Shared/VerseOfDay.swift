@@ -25,7 +25,8 @@ struct VerseEntry: TimelineEntry {
     }()
 
     static func forDay(_ date: Date) -> VerseEntry {
-        let day = Calendar.current.ordinality(of: .day, in: .era, for: date) ?? 0
+        // One count for everyone: a Thai or Arabic phone's own calendar would pick a different verse.
+        let day = Calendar(identifier: .gregorian).ordinality(of: .day, in: .era, for: date) ?? 0
         guard !verses.isEmpty else {
             return VerseEntry(date: date, text: "Adam fell that men might be; and men are, that they might have joy.",
                               reference: "2 Nephi 2:25")
